@@ -226,23 +226,23 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
         ease: 'power3.out'
       });
 
-      // 3. PROJECT STACKING EFFECT ON SCROLL (Sticky stack where cards stack on top of each other)
+      // 3. PROJECT STACKING EFFECT ON SCROLL (Butter-smooth GPU accelerated transform)
       const projectRows = gsap.utils.toArray('.gsap-project-row');
 
       projectRows.forEach((row, i) => {
-        // As the next card covers this card, smoothly scale and dim the current card
+        // Only animate GPU-accelerated scale & opacity (no CSS blur filter to keep 60-120fps)
         if (i < projectRows.length - 1) {
           gsap.to(row, {
             scale: 0.94,
-            opacity: 0.4,
-            filter: 'blur(2px)',
+            opacity: 0.5,
             transformOrigin: 'top center',
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: projectRows[i + 1],
               start: 'top 70%',
               end: 'top 15%',
-              scrub: true
+              scrub: 0.3
             }
           });
         }
@@ -762,10 +762,11 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             return (
               <div
                 key={project.id}
-                className="gsap-project-row sticky relative p-5 sm:p-7 md:p-8 lg:p-10 rounded-2xl bg-[#211720] md:bg-[#211720]/95 backdrop-blur-xl border border-[#3A2934] shadow-[0_20px_50px_rgba(0,0,0,0.85)] will-change-transform hover:border-[#A85D78]/60 transition-colors"
+                className="gsap-project-row sticky relative p-5 sm:p-7 md:p-8 lg:p-10 rounded-2xl bg-[#211720] border border-[#3A2934] shadow-[0_16px_36px_rgba(0,0,0,0.7)] hover:border-[#A85D78]/60 transition-colors transform-gpu"
                 style={{
                   top: `calc(4.5rem + ${idx * 12}px)`,
                   zIndex: idx + 10,
+                  transform: 'translateZ(0)',
                 }}
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 xl:gap-12 items-center">
