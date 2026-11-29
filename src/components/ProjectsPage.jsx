@@ -23,19 +23,7 @@ export default function ProjectsPage({ onBackToHome }) {
   const filteredProjects = PROJECTS_DATA.filter((project) => {
     if (filter === 'All') return true;
     if (filter === 'AI Applications') {
-      return (
-        project.badge.toLowerCase().includes('ai') || 
-        project.title.toLowerCase().includes('resumeiq') ||
-        project.title.toLowerCase().includes('threatlens') ||
-        project.technologies.some(t => 
-          t.toLowerCase().includes('api') || 
-          t.toLowerCase().includes('gemini') || 
-          t.toLowerCase().includes('groq') || 
-          t.toLowerCase().includes('threat') || 
-          t.toLowerCase().includes('python') ||
-          t.toLowerCase().includes('ai')
-        )
-      );
+      return project.id === 'resumeiq' || project.id === 'threatlens';
     }
     if (filter === 'Full-Stack') {
       return project.badge.toLowerCase().includes('full-stack') || project.technologies.some(t => t.includes('Node') || t.includes('Express') || t.includes('Mongo'));
