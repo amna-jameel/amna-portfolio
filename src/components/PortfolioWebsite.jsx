@@ -743,7 +743,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       </section>
 
       {/* ---------------- 4. PROJECTS SECTION (STACKED SCROLL CARDS SHOWCASE) ---------------- */}
-      <section id="projects" className="pt-20 pb-32 sm:pb-36 lg:pt-24 lg:pb-48 max-w-7xl 2xl:max-w-[1536px] mx-auto px-6 sm:px-8 relative z-20">
+      <section id="projects" className="pt-20 pb-20 sm:pb-28 lg:pt-24 lg:pb-48 max-w-7xl 2xl:max-w-[1536px] mx-auto px-6 sm:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="max-w-2xl mb-16">
@@ -770,11 +770,11 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                     setSelectedProject(project);
                   }
                 }}
-                className={`gsap-project-row relative md:sticky top-auto md:top-28 p-5 sm:p-7 md:p-10 rounded-2xl bg-[#211720]/95 backdrop-blur-md border border-[#3A2934] shadow-xl md:shadow-2xl will-change-transform md:cursor-default cursor-pointer hover:border-[#A85D78]/60 transition-colors ${
+                className={`gsap-project-row relative md:sticky p-5 sm:p-7 md:p-10 rounded-2xl bg-[#211720] md:bg-[#211720]/95 backdrop-blur-md border border-[#3A2934] shadow-xl md:shadow-2xl will-change-transform md:cursor-default cursor-pointer hover:border-[#A85D78]/60 transition-colors ${
                   isLast ? 'z-30 md:z-40' : 'z-10'
                 }`}
                 style={{
-                  top: `calc(7rem + ${idx * 14}px)`,
+                  top: typeof window !== 'undefined' && window.innerWidth >= 768 ? `calc(7rem + ${idx * 14}px)` : undefined,
                   zIndex: idx + 10,
                 }}
               >
@@ -887,7 +887,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       {/* ---------------- 5. MY JOURNEY (CENTRAL VERTICAL TIMELINE) ---------------- */}
       <section 
         id="experience" 
-        className="relative z-10 py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-[#180E17] via-[#24131F] to-[#120B11] border-y border-[#3A2934] overflow-hidden"
+        className="relative z-30 py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-[#180E17] via-[#24131F] to-[#120B11] border-y border-[#3A2934] overflow-hidden clear-both"
       >
         {/* Distinctive ambient backdrop lighting for My Journey */}
         <div className="absolute top-0 inset-x-0 h-40 bg-gradient-to-b from-[#130D12] to-transparent pointer-events-none" />
