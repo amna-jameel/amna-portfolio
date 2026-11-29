@@ -74,8 +74,8 @@ export default function ProjectsPage({ onBackToHome }) {
             A comprehensive catalog of applications, web platforms, prototypes, and open-source explorations crafted with modern engineering practices.
           </p>
 
-          {/* Filter Pills - Horizontal smooth scroll row on mobile */}
-          <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-2 scrollbar-none flex-nowrap -mx-4 px-4 sm:mx-0 sm:px-0">
+          {/* Filter Pills - Horizontal smooth scroll row on mobile without any visible scrollbar */}
+          <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-1 no-scrollbar flex-nowrap -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((cat) => (
               <button
                 key={cat}

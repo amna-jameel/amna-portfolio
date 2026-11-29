@@ -74,13 +74,28 @@
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #130D12;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D9D2C7;
+  background: #3A2934;
   border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A85D78;
+}
+
+/* Hide scrollbar utility for clean swipeable rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
 }
 
 /* Custom Text Stroke Style for Outline Typography */
