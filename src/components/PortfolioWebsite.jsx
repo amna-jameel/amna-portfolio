@@ -621,32 +621,32 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
         <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 2xl:gap-14 3xl:gap-16 items-center">
 
-          {/* Left Column: Prominent Name, Description, and CTA Buttons */}
-          <div className="order-1 lg:order-1 lg:col-span-7 flex flex-col justify-center text-center lg:text-left pt-2 sm:pt-4 lg:pt-0">
+          {/* Left Column: Prominent Name, Description, and CTA Buttons (Aligned to start on mobile & desktop) */}
+          <div className="order-1 lg:order-1 lg:col-span-7 flex flex-col justify-center text-left pt-2 sm:pt-4 lg:pt-0">
             {/* Unique Headline: Solid Ivory AMNA with Rich Rose-Tinted Solid JAMEEL using fluid typography */}
             <h1 className="gsap-hero-title text-fluid-hero font-heading font-black tracking-tight mb-3 sm:mb-4 select-none">
-              <span className="block text-[#F5EFF2] drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
+              <span className="block text-[#F5EFF2] font-black drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
                 Amna
               </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D9A7B8] via-[#F5EFF2] to-[#A85D78] mt-1 filter drop-shadow-[0_4px_20px_rgba(168,93,120,0.4)]">
+              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D9A7B8] via-[#F5EFF2] to-[#A85D78] mt-1 font-black filter drop-shadow-[0_4px_20px_rgba(168,93,120,0.5)]">
                 Jameel
               </span>
             </h1>
 
             {/* Custom Electric Lime Subtitle */}
-            <div className="text-fluid-subtitle font-heading font-bold text-[#B6FF59] mb-4 sm:mb-5 tracking-tight flex items-center justify-center lg:justify-start gap-2.5">
+            <div className="text-fluid-subtitle font-heading font-extrabold text-[#B6FF59] mb-3 sm:mb-5 tracking-tight flex items-center justify-start gap-2.5">
               <span>MERN Stack Developer &amp; Creative Web Engineer</span>
             </div>
 
-            <p className="gsap-hero-desc text-fluid-body text-[#C9BDC4] leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0 font-sans font-normal">
+            <p className="gsap-hero-desc text-fluid-body text-[#C9BDC4] leading-relaxed mb-6 sm:mb-8 max-w-2xl lg:mx-0 font-sans font-normal">
               {BRAND.description}
             </p>
 
-            <div className="gsap-hero-btns flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-2 lg:mb-0">
+            <div className="gsap-hero-btns flex flex-wrap items-center justify-start gap-3 sm:gap-4 mb-2 lg:mb-0">
               <a
                 href={BRAND.cvUrl || "/Amna_Jameel_CV.pdf"}
                 download="Amna_Jameel_CV.pdf"
-                className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-lg bg-[#A85D78] text-white text-sm sm:text-[15px] font-heading font-semibold hover:bg-[#8D4660] transition-all shadow-lg hover:shadow-[#A85D78]/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer touch-target-friendly w-full xs:w-auto"
+                className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-lg bg-[#A85D78] text-white text-sm sm:text-[15px] font-heading font-bold hover:bg-[#8D4660] transition-all shadow-lg hover:shadow-[#A85D78]/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer touch-target-friendly w-full xs:w-auto"
               >
                 <span>Download CV</span>
                 <Download className="w-4 h-4 text-[#B6FF59]" />
@@ -654,7 +654,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
               <a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-lg border border-[#3A2934] bg-[#211720]/80 backdrop-blur-sm text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-white text-sm sm:text-[15px] font-heading font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 touch-target-friendly w-full xs:w-auto"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-lg border border-[#3A2934] bg-[#211720]/80 backdrop-blur-sm text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-white text-sm sm:text-[15px] font-heading font-bold transition-all hover:-translate-y-0.5 active:translate-y-0 touch-target-friendly w-full xs:w-auto"
               >
                 <span>Work With Me</span>
                 <Briefcase className="w-4 h-4 text-[#D9A7B8]" />
