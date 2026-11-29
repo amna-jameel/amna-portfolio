@@ -230,18 +230,18 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       const projectRows = gsap.utils.toArray('.gsap-project-row');
 
       projectRows.forEach((row, i) => {
-        // Pin/stack effect: As next cards scroll in, previous cards scale down slightly, dim and blur slightly
+        // As the next card covers this card, smoothly scale and dim the current card
         if (i < projectRows.length - 1) {
           gsap.to(row, {
-            scale: 0.92,
-            opacity: 0.5,
-            filter: 'blur(1px)',
+            scale: 0.94,
+            opacity: 0.4,
+            filter: 'blur(2px)',
             transformOrigin: 'top center',
             ease: 'none',
             scrollTrigger: {
               trigger: projectRows[i + 1],
-              start: 'top 80%',
-              end: 'top 20%',
+              start: 'top 70%',
+              end: 'top 15%',
               scrub: true
             }
           });
@@ -754,21 +754,21 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
           </p>
         </div>
 
-        {/* Project Cards Container: Stacked sticky on top of each other */}
-        <div className="space-y-6 sm:space-y-10 md:space-y-16">
+        {/* Project Cards Container: Stacked sticky on top of each other with generous scroll runway so each card comes in FULL */}
+        <div className="flex flex-col gap-y-24 sm:gap-y-36 md:gap-y-48 lg:gap-y-64">
           {PROJECTS_DATA.map((project, idx) => {
             const isAlternate = idx % 2 === 1;
 
             return (
               <div
                 key={project.id}
-                className="gsap-project-row sticky relative p-4 sm:p-6 md:p-8 lg:p-10 rounded-2xl bg-[#211720]/95 backdrop-blur-xl border border-[#3A2934] shadow-[0_15px_35px_rgba(0,0,0,0.7)] will-change-transform hover:border-[#A85D78]/60 transition-colors"
+                className="gsap-project-row sticky relative p-5 sm:p-7 md:p-8 lg:p-10 rounded-2xl bg-[#211720] md:bg-[#211720]/95 backdrop-blur-xl border border-[#3A2934] shadow-[0_20px_50px_rgba(0,0,0,0.85)] will-change-transform hover:border-[#A85D78]/60 transition-colors"
                 style={{
-                  top: `calc(4.2rem + ${idx * 14}px)`,
+                  top: `calc(4.5rem + ${idx * 12}px)`,
                   zIndex: idx + 10,
                 }}
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-10 xl:gap-12 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 xl:gap-12 items-center">
                   {/* Left: Project Visual Preview */}
                   <div
                     className={`md:col-span-6 lg:col-span-6 ${isAlternate ? 'md:order-2' : 'md:order-1'
@@ -786,35 +786,35 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                   >
                     <div>
                       {/* Top: Project Number */}
-                      <div className="flex items-center justify-between mb-1.5 sm:mb-3 md:mb-4">
-                        <span className="text-[11px] sm:text-xs font-mono font-bold text-[#B6FF59]">
+                      <div className="flex items-center justify-between mb-2 sm:mb-3 md:mb-4">
+                        <span className="text-xs font-mono font-bold text-[#B6FF59]">
                           PROJECT // {project.num}
                         </span>
                       </div>
 
                       {/* Project Title & Tagline */}
-                      <h3 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-heading font-bold text-[#F5EFF2] mb-0.5 sm:mb-1.5 leading-tight">
+                      <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-heading font-bold text-[#F5EFF2] mb-1 sm:mb-1.5 leading-tight">
                         {project.title}
                       </h3>
-                      <p className="text-[11px] sm:text-sm font-mono text-[#D9A7B8] mb-1.5 sm:mb-3">
+                      <p className="text-xs sm:text-sm font-mono text-[#D9A7B8] mb-2 sm:mb-3">
                         {project.tagline}
                       </p>
 
-                      {/* Short Description */}
-                      <p className="text-xs sm:text-sm text-[#A99BA3] leading-relaxed mb-2.5 sm:mb-5 font-sans line-clamp-2 sm:line-clamp-none">
+                      {/* Description */}
+                      <p className="text-xs sm:text-sm text-[#A99BA3] leading-relaxed mb-3 sm:mb-5 font-sans">
                         {project.description}
                       </p>
 
                       {/* Technology Stack */}
-                      <div className="mb-3 sm:mb-5">
+                      <div className="mb-3.5 sm:mb-5">
                         <div className="text-[10px] sm:text-xs font-mono text-[#A99BA3] uppercase tracking-wider mb-1.5 sm:mb-2 font-medium">
                           Technology Stack:
                         </div>
-                        <div className="flex flex-wrap gap-1 sm:gap-2">
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
                           {project.technologies.map((tech, tIdx) => (
                             <span
                               key={tIdx}
-                              className="text-[9px] sm:text-xs font-mono px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded bg-[#130D12] border border-[#3A2934] text-[#D9A7B8]"
+                              className="text-[10px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-[#130D12] border border-[#3A2934] text-[#D9A7B8]"
                             >
                               {tech}
                             </span>
@@ -823,14 +823,14 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                       </div>
 
                       {/* Action Buttons */}
-                      <div className="flex items-center gap-2 sm:gap-3 pt-2.5 sm:pt-4 border-t border-[#3A2934]">
+                      <div className="flex items-center gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t border-[#3A2934]">
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#A85D78] text-white text-xs font-heading font-semibold hover:bg-[#8D4660] transition-colors shadow-sm touch-target-friendly flex-1 sm:flex-initial"
+                            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#A85D78] text-white text-xs sm:text-sm font-heading font-semibold hover:bg-[#8D4660] transition-colors shadow-sm touch-target-friendly flex-1 sm:flex-initial"
                           >
                             <span>Live Demo</span>
                             <ExternalLink className="w-3.5 h-3.5 text-[#B6FF59]" />
@@ -843,10 +843,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#130D12] border border-[#3A2934] text-[#F5EFF2] text-xs font-heading font-semibold hover:border-[#D9A7B8] transition-colors touch-target-friendly flex-1 sm:flex-initial"
+                            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 rounded-lg bg-[#130D12] border border-[#3A2934] text-[#F5EFF2] text-xs sm:text-sm font-heading font-semibold hover:border-[#D9A7B8] transition-colors touch-target-friendly flex-1 sm:flex-initial"
                           >
                             <Github className="w-3.5 h-3.5" />
-                            <span>Code</span>
+                            <span>Source Code</span>
                           </a>
                         )}
                       </div>
