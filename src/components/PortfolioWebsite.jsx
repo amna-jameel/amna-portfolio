@@ -176,12 +176,19 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false, onNaviga
     let refreshRafId = null;
 
     const ctx = gsap.context(() => {
-      // 1. HERO ENTRANCE (Runs on mount with slight stagger)
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.9 } });
+      // 1. HERO ENTRANCE (Smooth upward text reveal with slight stagger)
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 1.1 } });
       heroTl
-        .from('.gsap-hero-title', { y: 30, opacity: 0, delay: 0.1 })
-        .from('.gsap-hero-desc', { y: 20, opacity: 0 }, '-=0.6')
-        .from('.gsap-hero-btns', { y: 15, opacity: 0 }, '-=0.6')
+        .from('.gsap-hero-title-line', {
+          y: 45,
+          opacity: 0,
+          stagger: 0.14,
+          duration: 1,
+          ease: 'power4.out',
+          delay: 0.1
+        })
+        .from('.gsap-hero-desc', { y: 20, opacity: 0, duration: 0.8 }, '-=0.6')
+        .from('.gsap-hero-btns', { y: 15, opacity: 0, duration: 0.7 }, '-=0.5')
         .from('.gsap-hero-image', { scale: 0.95, opacity: 0, duration: 1 }, '-=0.9');
 
       // Mobile Hero Photo Scroll Animation: smoothly scales up as user scrolls on mobile/tablet
@@ -623,12 +630,12 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false, onNaviga
 
           {/* Left Column: Prominent Name, Description, and CTA Buttons (Aligned to start on mobile & desktop) */}
           <div className="order-1 lg:order-1 lg:col-span-7 flex flex-col justify-center text-left pt-2 sm:pt-4 lg:pt-0">
-            {/* Unique Headline: Solid Ivory AMNA with Rich Rose-Tinted Solid JAMEEL using fluid typography */}
-            <h1 className="gsap-hero-title text-fluid-hero font-heading font-black tracking-tight mb-3 sm:mb-4 select-none">
-              <span className="block text-[#F5EFF2] font-black drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)]">
+            {/* Space Grotesk 700 Premium Headline: Soft off-white Amna + subtle pink-to-white shimmer gradient Jameel */}
+            <h1 className="hero-name-container hero-name-glow text-fluid-hero font-display font-bold tracking-[-0.04em] mb-3 sm:mb-4 select-none group/hero-name">
+              <span className="gsap-hero-title-line block text-[#F8F5F6] font-bold transition-all duration-300">
                 Amna
               </span>
-              <span className="block text-transparent bg-clip-text bg-gradient-to-r from-[#D9A7B8] via-[#F5EFF2] to-[#A85D78] mt-1 font-black filter drop-shadow-[0_4px_20px_rgba(168,93,120,0.5)]">
+              <span className="gsap-hero-title-line shimmer-gradient-text block font-bold mt-0.5 sm:mt-1">
                 Jameel
               </span>
             </h1>

@@ -38,7 +38,8 @@ export default {
       fontFamily: {
         heading: ['DM Sans', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace']
+        mono: ['JetBrains Mono', 'monospace'],
+        display: ['Space Grotesk', 'sans-serif']
       }
     },
   },
