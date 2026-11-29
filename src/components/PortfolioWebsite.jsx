@@ -68,7 +68,9 @@ function ProjectVisualPreview({ project }) {
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover object-top rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block"
+            className={`w-full h-full object-cover ${
+              project.id === 'vespera' ? 'object-center' : 'object-top'
+            } rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block`}
           />
         ) : (
           <div className="py-12 text-center">
@@ -764,13 +766,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             return (
               <div
                 key={project.id}
-                onClick={() => {
-                  // Only open modal on mobile devices (< 768px)
-                  if (typeof window !== 'undefined' && window.innerWidth < 768) {
-                    setSelectedProject(project);
-                  }
-                }}
-                className={`gsap-project-row relative md:sticky p-5 sm:p-7 md:p-10 rounded-2xl bg-[#211720] md:bg-[#211720]/95 backdrop-blur-md border border-[#3A2934] shadow-xl md:shadow-2xl will-change-transform md:cursor-default cursor-pointer hover:border-[#A85D78]/60 transition-colors ${
+                className={`gsap-project-row relative md:sticky p-5 sm:p-7 md:p-10 rounded-2xl bg-[#211720] md:bg-[#211720]/95 backdrop-blur-md border border-[#3A2934] shadow-xl md:shadow-2xl will-change-transform hover:border-[#A85D78]/60 transition-colors ${
                   isLast ? 'z-30 md:z-40' : 'z-10'
                 }`}
                 style={{
@@ -861,19 +857,6 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                             <span>View Source Code</span>
                           </a>
                         )}
-
-                        {/* Mobile quick tap button */}
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedProject(project);
-                          }}
-                          className="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#130D12] border border-[#3A2934] text-[#D9A7B8] text-xs font-heading font-medium"
-                        >
-                          <span>Full Details</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
                       </div>
                     </div>
                   </div>
