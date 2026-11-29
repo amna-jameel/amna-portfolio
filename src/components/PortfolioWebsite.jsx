@@ -62,13 +62,17 @@ function ProjectVisualPreview({ project }) {
         </span>
       </div>
 
-      {/* Real Project Image from live portfolio - Uniform 16:10 / 16:9 aspect box so ALL images align identical */}
+      {/* Real Project Image from live portfolio - Uniform aspect box so ALL images align identical */}
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#130D12] flex items-center justify-center p-1.5 sm:p-2.5">
         {project.image ? (
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover object-top rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block"
+            className={`w-full h-full ${
+              project.id === 'vespera' 
+                ? 'object-cover [object-position:center_22%]' 
+                : 'object-cover object-top'
+            } rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block`}
           />
         ) : (
           <div className="py-12 text-center">
