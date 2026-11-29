@@ -1,16 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import emailjs from '@emailjs/browser';
-import { 
-  ArrowUpRight, 
-  ExternalLink, 
-  Github, 
-  Linkedin, 
-  Mail, 
+import {
+  ArrowUpRight,
+  ExternalLink,
+  Github,
+  Linkedin,
+  Mail,
   MapPin,
-  Terminal, 
-  Layers, 
-  Code2, 
-  CheckCircle2, 
+  Terminal,
+  Layers,
+  Code2,
+  CheckCircle2,
   Send,
   Building2,
   Calendar,
@@ -34,57 +34,82 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero3DBackground from './Hero3DBackground';
 import TechIcon from './TechIcon';
-import { 
-  BRAND, 
-  ABOUT_DATA, 
-  PROJECTS_DATA, 
-  JOURNEY_DATA 
+import {
+  BRAND,
+  ABOUT_DATA,
+  PROJECTS_DATA,
+  JOURNEY_DATA
 } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 // Helper for Project Mockup Visual Container with Real Live Portfolio Image
 function ProjectVisualPreview({ project }) {
-  return (
-    <div className="w-full rounded-xl bg-gradient-to-br from-[#211720] via-[#1A1219] to-[#130D12] border border-[#3A2934] overflow-hidden flex flex-col justify-between shadow-2xl relative group mx-auto">
+  const content = (
+    <div className="w-full rounded-xl bg-gradient-to-br from-[#211720] via-[#1A1219] to-[#130D12] border border-[#3A2934] overflow-hidden flex flex-col justify-between shadow-2xl relative group mx-auto cursor-pointer transition-all duration-300 hover:border-[#A85D78]">
       {/* Top browser bar */}
-      <div className="flex items-center justify-between border-b border-[#3A2934]/80 px-3 sm:px-4 py-2 sm:py-2.5 bg-[#170E16]/80 backdrop-blur-sm z-10">
-        <div className="flex items-center space-x-1.5 sm:space-x-2">
-          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#A85D78]" />
-          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#D9A7B8]" />
-          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#B6FF59]" />
-          <span className="text-[10px] sm:text-[11px] font-mono text-[#A99BA3] ml-1.5 sm:ml-2 truncate max-w-[150px] sm:max-w-xs">
+      <div className="flex items-center justify-between border-b border-[#3A2934]/80 px-2.5 sm:px-4 py-2 sm:py-2.5 bg-[#170E16]/80 backdrop-blur-sm z-10 gap-2">
+        <div className="flex items-center space-x-1.5 sm:space-x-2 min-w-0">
+          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#A85D78] flex-shrink-0" />
+          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#D9A7B8] flex-shrink-0" />
+          <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#B6FF59] flex-shrink-0" />
+          <span className="text-[10px] sm:text-[11px] font-mono text-[#A99BA3] ml-1 sm:ml-2 truncate max-w-[120px] xs:max-w-[160px] sm:max-w-xs group-hover:text-[#F5EFF2] transition-colors">
             {project.liveUrl || `https://${project.id}.app`}
           </span>
         </div>
-        <span className="text-[9px] sm:text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-[#130D12] border border-[#3A2934] text-[#B6FF59]">
-          Live Project
+        <span className="text-[8px] xs:text-[9px] sm:text-[10px] font-mono px-1.5 sm:px-2 py-0.5 rounded bg-[#130D12] border border-[#3A2934] text-[#B6FF59] flex-shrink-0 inline-flex items-center gap-1 group-hover:border-[#B6FF59]/50 transition-colors">
+          <span>Live Project</span>
+          <ArrowUpRight className="w-2.5 h-2.5" />
         </span>
       </div>
 
       {/* Real Project Image from live portfolio - Uniform aspect box so ALL images align identical */}
-      <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#130D12] flex items-center justify-center p-1.5 sm:p-2.5">
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/10] max-h-[165px] xs:max-h-[195px] sm:max-h-none overflow-hidden bg-[#130D12] flex items-center justify-center p-1 sm:p-2.5">
         {project.image ? (
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover object-center rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block"
+            className="w-full h-full object-cover object-top sm:object-center rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.04] block"
           />
         ) : (
-          <div className="py-12 text-center">
-            <h4 className="font-heading font-bold text-xl text-[#F5EFF2] mb-1">{project.title}</h4>
+          <div className="py-8 sm:py-12 text-center px-3">
+            <h4 className="font-heading font-bold text-lg sm:text-xl text-[#F5EFF2] mb-1">{project.title}</h4>
             <p className="text-xs font-mono text-[#D9A7B8]">{project.tagline}</p>
           </div>
         )}
+        
+        {/* Subtle click indicator on hover/tap */}
+        <div className="absolute inset-0 bg-[#A85D78]/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none rounded-lg flex items-center justify-center">
+          <span className="px-3 py-1.5 rounded-full bg-[#130D12]/90 border border-[#A85D78] text-[#F5EFF2] text-xs font-mono font-medium shadow-lg backdrop-blur-sm inline-flex items-center gap-1.5">
+            <span>Open Demo</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#B6FF59]" />
+          </span>
+        </div>
       </div>
 
-      {/* Bottom metadata */}
-      <div className="flex items-center justify-between px-3 sm:px-4 py-2 border-t border-[#3A2934]/80 text-[10px] sm:text-[11px] font-mono text-[#A99BA3] bg-[#170E16]/90">
-        <span className="truncate">{project.tagline}</span>
-        <span className="text-[#B6FF59] font-medium flex-shrink-0 ml-2">{project.badge}</span>
+      {/* Bottom metadata - visible on tablet/desktop */}
+      <div className="hidden sm:flex items-center justify-between px-2.5 sm:px-4 py-2 border-t border-[#3A2934]/80 text-[10px] sm:text-[11px] font-mono text-[#A99BA3] bg-[#170E16]/90 gap-2">
+        <span className="truncate max-w-[70%]">{project.tagline}</span>
+        <span className="text-[#B6FF59] font-medium flex-shrink-0 ml-1 text-right">{project.badge}</span>
       </div>
     </div>
   );
+
+  if (project.liveUrl) {
+    return (
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="block focus:outline-none focus:ring-2 focus:ring-[#B6FF59] rounded-xl"
+        title={`Open ${project.title} live preview`}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return content;
 }
 
 export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
@@ -103,7 +128,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
     if (e) e.preventDefault();
     const mailtoUrl = `mailto:${BRAND.email}?subject=Project%20Inquiry%20-%20Amna%20Jameel`;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(BRAND.email)}&su=${encodeURIComponent('Project Inquiry - Amna Jameel')}`;
-    
+
     // Check if on mobile or desktop
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (isMobile) {
@@ -121,7 +146,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
   useEffect(() => {
     if (isEmbeddedInMonitor) return;
     const sections = ['about', 'projects', 'experience', 'contact'];
-    
+
     const handleScroll = () => {
       const scrollPos = window.scrollY + 220;
       for (const sectionId of sections) {
@@ -159,17 +184,17 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
         .from('.gsap-hero-btns', { y: 15, opacity: 0 }, '-=0.6')
         .from('.gsap-hero-image', { scale: 0.95, opacity: 0, duration: 1 }, '-=0.9');
 
-      // Mobile Hero Photo Scroll Animation: starts slightly smaller (4-5px compact scale 0.93), smoothly scales up to normal size on scroll
+      // Mobile Hero Photo Scroll Animation: smoothly scales up as user scrolls on mobile/tablet
       const mm = gsap.matchMedia();
       mm.add("(max-width: 1023px)", () => {
         gsap.to('.gsap-hero-image-target', {
-          scale: 1,
+          scale: 1.15,
           ease: 'power1.out',
           scrollTrigger: {
             trigger: '#hero-section',
             start: 'top top',
-            end: 'bottom 50%',
-            scrub: 0.5,
+            end: 'bottom 40%',
+            scrub: 0.6,
             invalidateOnRefresh: true
           }
         });
@@ -201,51 +226,27 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
         ease: 'power3.out'
       });
 
-      // 3. STACKED CARDS SHOWCASE FOR PROJECTS (Desktop & Laptop sticky stacking, Mobile scroll reveal & float)
+      // 3. PROJECT STACKING EFFECT ON SCROLL (Sticky stack where cards stack on top of each other)
       const projectRows = gsap.utils.toArray('.gsap-project-row');
-      if (window.innerWidth >= 768) {
-        projectRows.forEach((row, i) => {
-          if (i < projectRows.length - 1) {
-            gsap.to(row, {
-              scale: 0.94,
-              opacity: 0.6,
-              transformOrigin: 'top center',
-              ease: 'none',
-              scrollTrigger: {
-                trigger: projectRows[i + 1],
-                start: 'top 80%',
-                end: 'top 30%',
-                scrub: true
-              }
-            });
-          }
-        });
-      } else {
-        // Mobile Animation: Smooth spring slide-up, scale and fade-in per card as you scroll
-        projectRows.forEach((row) => {
-          gsap.fromTo(
-            row,
-            {
-              y: 50,
-              opacity: 0.2,
-              scale: 0.94
-            },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.7,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 88%',
-                end: 'top 45%',
-                scrub: 0.5
-              }
+
+      projectRows.forEach((row, i) => {
+        // Pin/stack effect: As next cards scroll in, previous cards scale down slightly, dim and blur slightly
+        if (i < projectRows.length - 1) {
+          gsap.to(row, {
+            scale: 0.92,
+            opacity: 0.5,
+            filter: 'blur(1px)',
+            transformOrigin: 'top center',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: projectRows[i + 1],
+              start: 'top 80%',
+              end: 'top 20%',
+              scrub: true
             }
-          );
-        });
-      }
+          });
+        }
+      });
 
       // 4. MY JOURNEY TIMELINE PROGRESSIVE REVEAL
       // Animate the line drawing down with scrub linked directly to scroll
@@ -353,7 +354,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         safeRefresh();
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
     // 3. Refresh after images finish loading
@@ -525,34 +526,33 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
   // ACTUAL PORTFOLIO WEBSITE
   return (
-    <div 
+    <div
       ref={containerRef}
       className="min-h-screen bg-[#130D12] text-[#F5EFF2] font-sans selection:bg-[#A85D78] selection:text-white relative"
     >
       {/* ---------------- 1. NAVIGATION BAR ---------------- */}
       <header className="sticky top-0 z-50 backdrop-blur-md bg-[#130D12]/92 border-b border-[#3A2934] transition-all">
-        <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-6 sm:px-8 py-3.5 flex items-center justify-between">
-          
+        <div className="max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8 py-3 sm:py-3.5 flex items-center justify-between">
+
           {/* Logo on far left: Just "Amna Jameel" without subtitle */}
-          <a href="#" className="flex items-center group flex-shrink-0">
-            <span className="font-heading font-bold text-xl sm:text-2xl tracking-tight text-[#F5EFF2] group-hover:text-[#D9A7B8] transition-colors">
+          <a href="#" className="flex items-center group flex-shrink-0 touch-target-friendly">
+            <span className="font-heading font-bold text-lg sm:text-xl md:text-2xl tracking-tight text-[#F5EFF2] group-hover:text-[#D9A7B8] transition-colors">
               Amna Jameel
             </span>
           </a>
 
-          {/* Navigation layout in center/right: About, Projects, My Journey, Toolkit, Contact */}
-          <nav className="hidden md:flex items-center space-x-7 lg:space-x-9">
+          {/* Navigation layout in center/right: About, Projects, My Journey, Contact */}
+          <nav className="hidden md:flex items-center space-x-5 lg:space-x-8 xl:space-x-9">
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
                   key={item.id}
                   href={item.href}
-                  className={`text-[15px] font-heading font-medium tracking-wide transition-colors relative py-1 ${
-                    isActive 
-                      ? 'text-[#B6FF59] font-semibold' 
-                      : 'text-[#C9BDC4] hover:text-white'
-                  }`}
+                  className={`text-[14px] lg:text-[15px] font-heading font-medium tracking-wide transition-colors relative py-1 touch-target-friendly inline-flex items-center ${isActive
+                    ? 'text-[#B6FF59] font-semibold'
+                    : 'text-[#C9BDC4] hover:text-white'
+                    }`}
                 >
                   {item.label}
                   {isActive && (
@@ -564,10 +564,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
           </nav>
 
           {/* Far right: "Get in Touch" button */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center justify-center px-6 py-2 rounded-lg bg-[#A85D78] text-white hover:bg-[#8D4660] text-sm font-heading font-semibold tracking-wide transition-all shadow-md hover:shadow-[#A85D78]/25 hover:-translate-y-0.5 active:translate-y-0"
+              className="hidden sm:inline-flex items-center justify-center px-4 sm:px-6 py-2 rounded-lg bg-[#A85D78] text-white hover:bg-[#8D4660] text-xs sm:text-sm font-heading font-semibold tracking-wide transition-all shadow-md hover:shadow-[#A85D78]/25 hover:-translate-y-0.5 active:translate-y-0 touch-target-friendly"
             >
               Get in Touch
             </a>
@@ -575,7 +575,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded text-[#A99BA3] hover:text-[#F5EFF2] hover:bg-[#211720] transition-colors"
+              className="md:hidden p-2 rounded-lg text-[#A99BA3] hover:text-[#F5EFF2] hover:bg-[#211720] transition-colors touch-target-friendly inline-flex items-center justify-center"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -585,24 +585,23 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
         {/* Mobile Navigation Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden bg-[#211720] border-b border-[#3A2934] px-6 py-5 space-y-4 font-heading text-base">
+          <div className="md:hidden bg-[#211720] border-b border-[#3A2934] px-5 sm:px-6 py-5 space-y-2 font-heading text-base animate-fade-in shadow-2xl">
             {navItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block py-1.5 transition-colors ${
-                  activeSection === item.id ? 'text-[#B6FF59] font-semibold' : 'text-[#C9BDC4]'
-                }`}
+                className={`block py-2.5 px-3 rounded-lg transition-colors touch-target-friendly flex items-center ${activeSection === item.id ? 'bg-[#130D12] text-[#B6FF59] font-semibold' : 'text-[#C9BDC4] hover:bg-[#130D12]/50 hover:text-white'
+                  }`}
               >
                 {item.label}
               </a>
             ))}
-            <div className="pt-2">
+            <div className="pt-3 border-t border-[#3A2934]/60">
               <a
                 href="#contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="inline-block w-full text-center py-2.5 rounded-lg bg-[#A85D78] text-white text-sm font-semibold"
+                className="inline-flex w-full items-center justify-center py-3 rounded-lg bg-[#A85D78] text-white text-sm font-semibold hover:bg-[#8D4660] transition-colors shadow-md touch-target-friendly"
               >
                 Get in Touch
               </a>
@@ -612,20 +611,20 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       </header>
 
       {/* ---------------- 2. HERO SECTION ---------------- */}
-      <section 
-        id="hero-section" 
-        className="relative min-h-[calc(100vh-65px)] lg:h-[calc(100vh-65px)] lg:min-h-[580px] lg:max-h-[820px] flex items-center justify-center pt-8 sm:pt-10 pb-0 lg:py-0 max-w-7xl 2xl:max-w-[1536px] mx-auto px-6 sm:px-8 z-10 overflow-hidden"
+      <section
+        id="hero-section"
+        className="relative min-h-[calc(100vh-65px)] lg:min-h-[580px] lg:max-h-[850px] 3xl:max-h-[960px] flex items-center justify-center pt-6 sm:pt-8 md:pt-10 pb-8 sm:pb-12 lg:py-0 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8 z-10 overflow-hidden"
       >
-        
+
         {/* 3D Perspective Architectural Grid Background */}
         <Hero3DBackground />
 
-        <div className="relative z-10 w-full grid lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-10 2xl:gap-14 items-center">
-          
-          {/* Left Column: Prominent Name, Description, and CTA Buttons (order-1 ensures text appears first on mobile) */}
-          <div className="order-1 lg:order-1 lg:col-span-7 flex flex-col justify-center pt-2 sm:pt-4 lg:pt-0">
-            {/* Unique Headline: Solid Ivory AMNA with Rich Rose-Tinted Solid JAMEEL */}
-            <h1 className="gsap-hero-title text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-heading font-black tracking-tight leading-[0.92] sm:leading-[0.94] mb-3 sm:mb-4 select-none">
+        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 2xl:gap-14 3xl:gap-16 items-center">
+
+          {/* Left Column: Prominent Name, Description, and CTA Buttons */}
+          <div className="order-1 lg:order-1 lg:col-span-7 flex flex-col justify-center text-center lg:text-left pt-2 sm:pt-4 lg:pt-0">
+            {/* Unique Headline: Solid Ivory AMNA with Rich Rose-Tinted Solid JAMEEL using fluid typography */}
+            <h1 className="gsap-hero-title text-fluid-hero font-heading font-black tracking-tight mb-3 sm:mb-4 select-none">
               <span className="block text-[#F5EFF2] drop-shadow-[0_4px_16px_rgba(0,0,0,0.5)]">
                 Amna
               </span>
@@ -635,19 +634,19 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             </h1>
 
             {/* Custom Electric Lime Subtitle */}
-            <div className="text-base xs:text-lg sm:text-xl md:text-2xl font-heading font-bold text-[#B6FF59] mb-4 sm:mb-5 tracking-tight flex items-center gap-2.5">
+            <div className="text-fluid-subtitle font-heading font-bold text-[#B6FF59] mb-4 sm:mb-5 tracking-tight flex items-center justify-center lg:justify-start gap-2.5">
               <span>MERN Stack Developer &amp; Creative Web Engineer</span>
             </div>
 
-            <p className="gsap-hero-desc text-base sm:text-lg lg:text-lg xl:text-xl text-[#C9BDC4] leading-relaxed mb-5 sm:mb-6 xl:mb-8 max-w-2xl font-sans font-normal">
+            <p className="gsap-hero-desc text-fluid-body text-[#C9BDC4] leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0 font-sans font-normal">
               {BRAND.description}
             </p>
 
-            <div className="gsap-hero-btns flex flex-wrap items-center gap-3.5 sm:gap-4 mb-2 lg:mb-0">
+            <div className="gsap-hero-btns flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-2 lg:mb-0">
               <a
                 href={BRAND.cvUrl || "/Amna_Jameel_CV.pdf"}
                 download="Amna_Jameel_CV.pdf"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#A85D78] text-white text-[14px] sm:text-[15px] font-heading font-semibold hover:bg-[#8D4660] transition-all shadow-lg hover:shadow-[#A85D78]/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-3 rounded-lg bg-[#A85D78] text-white text-sm sm:text-[15px] font-heading font-semibold hover:bg-[#8D4660] transition-all shadow-lg hover:shadow-[#A85D78]/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer touch-target-friendly w-full xs:w-auto"
               >
                 <span>Download CV</span>
                 <Download className="w-4 h-4 text-[#B6FF59]" />
@@ -655,7 +654,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#3A2934] bg-[#211720]/80 backdrop-blur-sm text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-white text-[14px] sm:text-[15px] font-heading font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-lg border border-[#3A2934] bg-[#211720]/80 backdrop-blur-sm text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-white text-sm sm:text-[15px] font-heading font-semibold transition-all hover:-translate-y-0.5 active:translate-y-0 touch-target-friendly w-full xs:w-auto"
               >
                 <span>Work With Me</span>
                 <Briefcase className="w-4 h-4 text-[#D9A7B8]" />
@@ -663,18 +662,18 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             </div>
           </div>
 
-          {/* Right Column: Exact Uploaded Photograph (Properly centered & lifted) */}
-          <div className="order-2 lg:order-2 lg:col-span-5 flex justify-center items-center lg:items-center pb-4 lg:pb-0">
-            <div className="gsap-hero-image gsap-hero-image-target relative w-full max-w-[320px] sm:max-w-[360px] lg:max-w-[360px] xl:max-w-[420px] flex items-center justify-center will-change-transform scale-[0.93] lg:scale-100 -translate-y-3 sm:-translate-y-5 lg:-translate-y-4">
-              
+          {/* Right Column: Exact Uploaded Photograph (Centered, responsive max-width) */}
+          <div className="order-2 lg:order-2 lg:col-span-5 flex justify-center items-center pb-4 lg:pb-0">
+            <div className="gsap-hero-image gsap-hero-image-target relative w-full max-w-[260px] xs:max-w-[300px] sm:max-w-[340px] md:max-w-[360px] lg:max-w-[380px] xl:max-w-[420px] 2xl:max-w-[460px] flex items-center justify-center will-change-transform scale-[0.93] lg:scale-100">
+
               {/* Atmospheric dual-layer halo glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-[#A85D78]/25 via-[#D9A7B8]/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-              
+
               {/* Subtle architectural circular frame accent */}
-              <div className="absolute w-[280px] sm:w-[320px] lg:w-[320px] xl:w-[360px] h-[280px] sm:h-[320px] lg:h-[320px] xl:h-[360px] rounded-full border border-[#A85D78]/20 bg-[#211720]/40 -z-10" />
+              <div className="absolute w-[240px] xs:w-[270px] sm:w-[300px] md:w-[320px] lg:w-[340px] xl:w-[380px] 2xl:w-[420px] h-[240px] xs:h-[270px] sm:h-[300px] md:h-[320px] lg:h-[340px] xl:h-[380px] 2xl:h-[420px] rounded-full border border-[#A85D78]/20 bg-[#211720]/40 -z-10" />
 
               {/* Exact Original Portrait - fully centered and visible without bottom-sag */}
-              <div className="relative w-full aspect-[4/5] max-h-[400px] sm:max-h-[440px] lg:max-h-[420px] xl:max-h-[480px] flex items-center justify-center select-none overflow-hidden">
+              <div className="relative w-full aspect-[4/5] max-h-[340px] xs:max-h-[380px] sm:max-h-[420px] md:max-h-[440px] lg:max-h-[460px] xl:max-h-[500px] 2xl:max-h-[540px] flex items-center justify-center select-none overflow-hidden">
                 <img
                   src={BRAND.photo}
                   alt="Amna Jameel"
@@ -687,51 +686,51 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       </section>
 
       {/* ---------------- 3. ABOUT SECTION (REWRITTEN COMPLETELY) ---------------- */}
-      <section id="about" className="py-20 lg:py-24 bg-[#291923] border-y border-[#3A2934] relative z-10">
-        <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 2xl:gap-16 items-center">
-            
-            {/* Left Column: Portrait (Hidden on mobile/tablet, shown only on laptop/desktop lg:) */}
-            <div className="hidden lg:block lg:col-span-5">
-              <div className="gsap-about-img relative p-5 rounded bg-[#211720] border border-[#3A2934] shadow-sm">
-                <div className="aspect-[4/5] rounded overflow-hidden relative">
+      <section id="about" className="py-16 sm:py-20 lg:py-24 3xl:py-28 bg-[#291923] border-y border-[#3A2934] relative z-10">
+        <div className="max-w-6xl 2xl:max-w-7xl 3xl:max-w-[1600px] mx-auto px-4 sm:px-6 md:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 2xl:gap-16 items-center">
+
+            {/* Left Column: Portrait (Hidden on mobile, only shown on tablet and desktop md:) */}
+            <div className="hidden md:block md:col-span-5 max-w-sm mx-auto md:max-w-none w-full">
+              <div className="gsap-about-img relative p-4 sm:p-5 rounded-2xl bg-[#211720] border border-[#3A2934] shadow-xl">
+                <div className="aspect-[4/5] rounded-xl overflow-hidden relative">
                   <img
                     src={BRAND.photo}
                     alt="Amna Jameel Portrait"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
-                <div className="mt-4 p-3.5 rounded bg-[#130D12] border border-[#3A2934] text-xs font-mono text-[#A99BA3]">
+                <div className="mt-3.5 sm:mt-4 p-3 sm:p-3.5 rounded-lg bg-[#130D12] border border-[#3A2934] text-xs font-mono text-[#A99BA3]">
                   <span className="text-[#B6FF59] font-bold">Focus: </span>
                   Clean interfaces, structured backend systems, and practical AI applications.
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Heading: About Me | Subheading & Authentic Narrative (takes full width on mobile) */}
-            <div className="lg:col-span-7 w-full gsap-about-content">
-              <h2 className="text-3xl sm:text-5xl font-heading font-bold text-[#F5EFF2] mb-3">
+            {/* Right Column: Heading: About Me | Subheading & Authentic Narrative */}
+            <div className="w-full md:col-span-7 gsap-about-content">
+              <h2 className="text-fluid-section-title font-heading font-bold text-[#F5EFF2] mb-2 sm:mb-3">
                 {ABOUT_DATA.heading}
               </h2>
 
-              <p className="text-lg sm:text-xl font-heading font-medium text-[#D9A7B8] mb-6">
+              <p className="text-base sm:text-lg md:text-xl font-heading font-medium text-[#D9A7B8] mb-4 sm:mb-6">
                 {ABOUT_DATA.subheading}
               </p>
 
-              <div className="space-y-4 text-base text-[#F5EFF2]/85 leading-relaxed mb-8 font-sans">
+              <div className="space-y-3.5 sm:space-y-4 text-sm sm:text-base text-[#F5EFF2]/85 leading-relaxed mb-6 sm:mb-8 font-sans">
                 {ABOUT_DATA.paragraphs.map((para, idx) => (
                   <p key={idx}>{para}</p>
                 ))}
               </div>
 
               {/* Four Clean Information Blocks: CORE STACK, FOCUS AREAS, PHILOSOPHY, AVAILABILITY */}
-              <div className="grid sm:grid-cols-2 gap-4 pt-6 border-t border-[#3A2934]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-5 sm:pt-6 border-t border-[#3A2934]">
                 {ABOUT_DATA.blocks.map((block, idx) => (
-                  <div key={idx} className="p-4 rounded bg-[#211720] border border-[#3A2934] hover:border-[#A85D78] transition-colors">
-                    <div className="text-xs font-mono text-[#B6FF59] uppercase tracking-wider mb-1.5 font-bold">
+                  <div key={idx} className="p-3.5 sm:p-4 rounded-xl bg-[#211720] border border-[#3A2934] hover:border-[#A85D78] transition-colors">
+                    <div className="text-[11px] sm:text-xs font-mono text-[#B6FF59] uppercase tracking-wider mb-1 sm:mb-1.5 font-bold">
                       {block.title}
                     </div>
-                    <div className="text-sm font-semibold text-[#F5EFF2] leading-snug">
+                    <div className="text-xs sm:text-sm font-semibold text-[#F5EFF2] leading-snug">
                       {block.content}
                     </div>
                   </div>
@@ -743,41 +742,37 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       </section>
 
       {/* ---------------- 4. PROJECTS SECTION (STACKED SCROLL CARDS SHOWCASE) ---------------- */}
-      <section id="projects" className="pt-20 pb-20 sm:pb-28 lg:pt-24 lg:pb-48 max-w-7xl 2xl:max-w-[1536px] mx-auto px-6 sm:px-8 relative z-10">
-        
+      <section id="projects" className="pt-16 sm:pt-20 lg:pt-24 pb-16 sm:pb-24 lg:pb-48 3xl:pb-60 max-w-7xl 2xl:max-w-[1536px] 3xl:max-w-[1800px] mx-auto px-4 sm:px-6 md:px-8 relative z-10">
+
         {/* Section Header */}
-        <div className="max-w-2xl mb-16">
-          <h2 className="text-3xl sm:text-5xl font-heading font-bold text-[#F5EFF2] mb-3">
+        <div className="max-w-2xl mb-10 sm:mb-14 lg:mb-16">
+          <h2 className="text-fluid-section-title font-heading font-bold text-[#F5EFF2] mb-2 sm:mb-3">
             Projects.
           </h2>
-          <p className="text-base text-[#A99BA3] font-sans">
+          <p className="text-sm sm:text-base text-[#A99BA3] font-sans">
             A curated showcase of full-stack web applications, enterprise systems, and AI prototypes.
           </p>
         </div>
 
-        {/* Project Cards Container: Stacked sticky on laptop/desktop, comfortable scrolling flow on mobile */}
-        <div className="space-y-6 sm:space-y-8 md:space-y-16">
+        {/* Project Cards Container: Stacked sticky on top of each other */}
+        <div className="space-y-6 sm:space-y-10 md:space-y-16">
           {PROJECTS_DATA.map((project, idx) => {
             const isAlternate = idx % 2 === 1;
-            const isLast = idx === PROJECTS_DATA.length - 1;
 
             return (
               <div
                 key={project.id}
-                className={`gsap-project-row relative md:sticky p-5 sm:p-7 md:p-10 rounded-2xl bg-[#211720] md:bg-[#211720]/95 backdrop-blur-md border border-[#3A2934] shadow-xl md:shadow-2xl will-change-transform hover:border-[#A85D78]/60 transition-colors ${
-                  isLast ? 'z-30 md:z-40' : 'z-10'
-                }`}
+                className="gsap-project-row sticky relative p-4 sm:p-6 md:p-8 lg:p-10 rounded-2xl bg-[#211720]/95 backdrop-blur-xl border border-[#3A2934] shadow-[0_15px_35px_rgba(0,0,0,0.7)] will-change-transform hover:border-[#A85D78]/60 transition-colors"
                 style={{
-                  top: typeof window !== 'undefined' && window.innerWidth >= 768 ? `calc(7rem + ${idx * 14}px)` : undefined,
+                  top: `calc(4.2rem + ${idx * 14}px)`,
                   zIndex: idx + 10,
                 }}
               >
-                <div className="grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-12 items-center">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-6 lg:gap-10 xl:gap-12 items-center">
                   {/* Left: Project Visual Preview */}
-                  <div 
-                    className={`lg:col-span-6 ${
-                      isAlternate ? 'lg:order-2' : 'lg:order-1'
-                    }`}
+                  <div
+                    className={`md:col-span-6 lg:col-span-6 ${isAlternate ? 'md:order-2' : 'md:order-1'
+                      }`}
                   >
                     <div className="w-full">
                       <ProjectVisualPreview project={project} />
@@ -785,42 +780,41 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                   </div>
 
                   {/* Right: Project Details Panel */}
-                  <div 
-                    className={`lg:col-span-6 ${
-                      isAlternate ? 'lg:order-1' : 'lg:order-2'
-                    }`}
+                  <div
+                    className={`md:col-span-6 lg:col-span-6 ${isAlternate ? 'md:order-1' : 'md:order-2'
+                      }`}
                   >
                     <div>
                       {/* Top: Project Number */}
-                      <div className="flex items-center justify-between mb-3 sm:mb-4">
-                        <span className="text-xs font-mono font-bold text-[#B6FF59]">
+                      <div className="flex items-center justify-between mb-1.5 sm:mb-3 md:mb-4">
+                        <span className="text-[11px] sm:text-xs font-mono font-bold text-[#B6FF59]">
                           PROJECT // {project.num}
                         </span>
                       </div>
 
                       {/* Project Title & Tagline */}
-                      <h3 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-[#F5EFF2] mb-1 sm:mb-1.5 leading-tight">
+                      <h3 className="text-base sm:text-xl md:text-2xl lg:text-3xl font-heading font-bold text-[#F5EFF2] mb-0.5 sm:mb-1.5 leading-tight">
                         {project.title}
                       </h3>
-                      <p className="text-xs sm:text-sm font-mono text-[#D9A7B8] mb-2.5 sm:mb-3.5">
+                      <p className="text-[11px] sm:text-sm font-mono text-[#D9A7B8] mb-1.5 sm:mb-3">
                         {project.tagline}
                       </p>
 
                       {/* Short Description */}
-                      <p className="text-xs sm:text-sm text-[#A99BA3] leading-relaxed mb-4 sm:mb-6 font-sans">
+                      <p className="text-xs sm:text-sm text-[#A99BA3] leading-relaxed mb-2.5 sm:mb-5 font-sans line-clamp-2 sm:line-clamp-none">
                         {project.description}
                       </p>
 
                       {/* Technology Stack */}
-                      <div className="mb-4 sm:mb-6">
-                        <div className="text-[11px] sm:text-xs font-mono text-[#A99BA3] uppercase tracking-wider mb-2 font-medium">
+                      <div className="mb-3 sm:mb-5">
+                        <div className="text-[10px] sm:text-xs font-mono text-[#A99BA3] uppercase tracking-wider mb-1.5 sm:mb-2 font-medium">
                           Technology Stack:
                         </div>
-                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                        <div className="flex flex-wrap gap-1 sm:gap-2">
                           {project.technologies.map((tech, tIdx) => (
                             <span
                               key={tIdx}
-                              className="text-[11px] sm:text-xs font-mono px-2 sm:px-2.5 py-0.5 sm:py-1 rounded bg-[#130D12] border border-[#3A2934] text-[#D9A7B8]"
+                              className="text-[9px] sm:text-xs font-mono px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded bg-[#130D12] border border-[#3A2934] text-[#D9A7B8]"
                             >
                               {tech}
                             </span>
@@ -828,18 +822,18 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                         </div>
                       </div>
 
-                      {/* Action Buttons: Verified Live Demo from source portfolio */}
-                      <div className="flex flex-wrap items-center gap-3 pt-3 sm:pt-4 border-t border-[#3A2934]">
+                      {/* Action Buttons */}
+                      <div className="flex items-center gap-2 sm:gap-3 pt-2.5 sm:pt-4 border-t border-[#3A2934]">
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#A85D78] text-white text-xs font-heading font-semibold hover:bg-[#8D4660] transition-colors shadow-sm"
+                            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#A85D78] text-white text-xs font-heading font-semibold hover:bg-[#8D4660] transition-colors shadow-sm touch-target-friendly flex-1 sm:flex-initial"
                           >
                             <span>Live Demo</span>
-                            <ExternalLink className="w-3.5 h-3.5" />
+                            <ExternalLink className="w-3.5 h-3.5 text-[#B6FF59]" />
                           </a>
                         )}
 
@@ -849,10 +843,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#130D12] border border-[#3A2934] text-[#F5EFF2] text-xs font-heading font-semibold hover:border-[#D9A7B8] transition-colors"
+                            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-lg bg-[#130D12] border border-[#3A2934] text-[#F5EFF2] text-xs font-heading font-semibold hover:border-[#D9A7B8] transition-colors touch-target-friendly flex-1 sm:flex-initial"
                           >
                             <Github className="w-3.5 h-3.5" />
-                            <span>View Source Code</span>
+                            <span>Code</span>
                           </a>
                         )}
                       </div>
@@ -866,8 +860,8 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       </section>
 
       {/* ---------------- 5. MY JOURNEY (CENTRAL VERTICAL TIMELINE) ---------------- */}
-      <section 
-        id="experience" 
+      <section
+        id="experience"
         className="relative z-30 py-20 sm:py-24 lg:py-28 bg-gradient-to-b from-[#180E17] via-[#24131F] to-[#120B11] border-y border-[#3A2934] overflow-hidden clear-both"
       >
         {/* Distinctive ambient backdrop lighting for My Journey */}
@@ -899,9 +893,8 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                 return (
                   <div
                     key={idx}
-                    className={`gsap-journey-step relative flex flex-col md:flex-row items-start ${
-                      isEven ? 'md:flex-row-reverse' : ''
-                    }`}
+                    className={`gsap-journey-step relative flex flex-col md:flex-row items-start ${isEven ? 'md:flex-row-reverse' : ''
+                      }`}
                   >
                     {/* Milestone Dot with Dynamic Activation */}
                     <div className="gsap-timeline-dot absolute left-3.5 sm:left-4 md:left-1/2 -translate-x-1/2 top-5 w-3.5 sm:w-4 h-3.5 sm:h-4 rounded-full bg-[#130D12] border-2 border-[#3A2934] z-20 will-change-transform" />
@@ -934,7 +927,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       <section id="contact" className="py-20 lg:py-24 bg-[#130D12] border-t border-[#3A2934] text-[#F5EFF2] relative z-10 overflow-hidden">
         <div className="max-w-6xl 2xl:max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
+
             {/* LEFT SIDE — INTRODUCTION */}
             <div className="lg:col-span-5 gsap-contact-info">
               <span className="gsap-contact-badge text-xs font-mono font-bold text-[#B6FF59] uppercase tracking-wider block mb-3">
@@ -953,7 +946,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
               <div className="gsap-contact-email-card p-5 sm:p-6 rounded-xl bg-[#211720] border border-[#3A2934] mb-8 space-y-4 shadow-lg">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-[#3A2934]/60 pb-3">
                   <span className="text-xs font-mono text-[#D9A7B8] uppercase">Direct Email</span>
-                  <a 
+                  <a
                     href={`mailto:${BRAND.email}?subject=Inquiry%20from%20Portfolio`}
                     onClick={openDirectEmail}
                     className="text-sm font-mono font-semibold text-[#B6FF59] hover:underline break-all cursor-pointer"
@@ -1012,7 +1005,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             {/* RIGHT SIDE — CONTACT FORM */}
             <div className="lg:col-span-7 gsap-contact-form">
               <div className="gsap-contact-card p-7 sm:p-10 rounded-2xl bg-[#211720] border border-[#3A2934] shadow-2xl relative">
-                
+
                 {formStatus === 'success' ? (
                   <div className="py-10 text-center space-y-4">
                     <div className="w-14 h-14 rounded-full bg-[#A85D78]/25 border border-[#A85D78] text-[#B6FF59] flex items-center justify-center mx-auto shadow-inner">
@@ -1039,7 +1032,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                   </div>
                 ) : (
                   <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-5">
-                    
+
                     {/* Error Banner */}
                     {formStatus === 'error' && (
                       <div className="p-4 rounded-lg bg-red-950/40 border border-red-800/60 flex items-start gap-3 text-red-200 text-xs">
@@ -1052,8 +1045,8 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                     <div className="grid sm:grid-cols-2 gap-5">
                       {/* Name */}
                       <div className="gsap-form-field">
-                        <label 
-                          htmlFor="contact-name" 
+                        <label
+                          htmlFor="contact-name"
                           className="block text-xs font-mono uppercase tracking-wider text-[#D9A7B8] mb-2 font-medium"
                         >
                           Your Name <span className="text-[#B6FF59]">*</span>
@@ -1065,11 +1058,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                           value={contactState.name}
                           onChange={handleInputChange}
                           placeholder="e.g. Alex Morgan"
-                          className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors ${
-                            formErrors.name 
-                              ? 'border-red-500/80 focus:border-red-500' 
-                              : 'border-[#3A2934] focus:border-[#A85D78]'
-                          }`}
+                          className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors ${formErrors.name
+                            ? 'border-red-500/80 focus:border-red-500'
+                            : 'border-[#3A2934] focus:border-[#A85D78]'
+                            }`}
                         />
                         {formErrors.name && (
                           <p className="mt-1.5 text-xs text-red-400 font-sans flex items-center gap-1">
@@ -1080,8 +1072,8 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
                       {/* Email */}
                       <div className="gsap-form-field">
-                        <label 
-                          htmlFor="contact-email" 
+                        <label
+                          htmlFor="contact-email"
                           className="block text-xs font-mono uppercase tracking-wider text-[#D9A7B8] mb-2 font-medium"
                         >
                           Your Email <span className="text-[#B6FF59]">*</span>
@@ -1093,11 +1085,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                           value={contactState.email}
                           onChange={handleInputChange}
                           placeholder="e.g. alex@company.com"
-                          className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors ${
-                            formErrors.email 
-                              ? 'border-red-500/80 focus:border-red-500' 
-                              : 'border-[#3A2934] focus:border-[#A85D78]'
-                          }`}
+                          className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors ${formErrors.email
+                            ? 'border-red-500/80 focus:border-red-500'
+                            : 'border-[#3A2934] focus:border-[#A85D78]'
+                            }`}
                         />
                         {formErrors.email && (
                           <p className="mt-1.5 text-xs text-red-400 font-sans flex items-center gap-1">
@@ -1109,8 +1100,8 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
                     {/* Subject */}
                     <div className="gsap-form-field">
-                      <label 
-                        htmlFor="contact-subject" 
+                      <label
+                        htmlFor="contact-subject"
                         className="block text-xs font-mono uppercase tracking-wider text-[#D9A7B8] mb-2 font-medium"
                       >
                         Subject <span className="text-[#B6FF59]">*</span>
@@ -1122,11 +1113,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                         value={contactState.subject}
                         onChange={handleInputChange}
                         placeholder="e.g. Full-Stack Web Development Opportunity"
-                        className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors ${
-                          formErrors.subject 
-                            ? 'border-red-500/80 focus:border-red-500' 
-                            : 'border-[#3A2934] focus:border-[#A85D78]'
-                        }`}
+                        className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors ${formErrors.subject
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-[#3A2934] focus:border-[#A85D78]'
+                          }`}
                       />
                       {formErrors.subject && (
                         <p className="mt-1.5 text-xs text-red-400 font-sans flex items-center gap-1">
@@ -1137,8 +1127,8 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
                     {/* Message */}
                     <div className="gsap-form-field">
-                      <label 
-                        htmlFor="contact-message" 
+                      <label
+                        htmlFor="contact-message"
                         className="block text-xs font-mono uppercase tracking-wider text-[#D9A7B8] mb-2 font-medium"
                       >
                         Your Message <span className="text-[#B6FF59]">*</span>
@@ -1150,11 +1140,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                         value={contactState.message}
                         onChange={handleInputChange}
                         placeholder="Tell me about your project, timeline, or what you are looking to build together..."
-                        className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors leading-relaxed ${
-                          formErrors.message 
-                            ? 'border-red-500/80 focus:border-red-500' 
-                            : 'border-[#3A2934] focus:border-[#A85D78]'
-                        }`}
+                        className={`w-full px-4 py-3 rounded-lg bg-[#130D12] border text-sm text-[#F5EFF2] placeholder-[#A99BA3]/40 focus:outline-none transition-colors leading-relaxed ${formErrors.message
+                          ? 'border-red-500/80 focus:border-red-500'
+                          : 'border-[#3A2934] focus:border-[#A85D78]'
+                          }`}
                       />
                       {formErrors.message && (
                         <p className="mt-1.5 text-xs text-red-400 font-sans flex items-center gap-1">
@@ -1194,10 +1183,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
       {/* ---------------- 8. PREMIUM FOOTER ---------------- */}
       <footer className="pt-16 pb-12 border-t border-[#3A2934] bg-[#0E0A0E] text-[#A99BA3] relative z-10">
         <div className="max-w-7xl 2xl:max-w-[1536px] mx-auto px-6 sm:px-8">
-          
+
           {/* Main Footer Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#3A2934]/60">
-            
+
             {/* Column 1: Identity & Bio (5 cols) */}
             <div className="lg:col-span-5 space-y-4">
               <a href="#" className="inline-block">
@@ -1208,7 +1197,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
               <p className="text-sm text-[#C9BDC4] max-w-sm leading-relaxed font-sans">
                 Full-Stack Web Developer crafting high-performance user interfaces, reliable backend systems, and modern digital applications.
               </p>
-              
+
               <div className="flex flex-col gap-2 pt-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#B6FF59] animate-pulse" />
@@ -1216,7 +1205,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                     Open for Opportunities &amp; Freelance Projects
                   </span>
                 </div>
-                
+
                 <div className="flex items-center gap-2 text-xs font-mono text-[#C9BDC4]">
                   <MapPin className="w-3.5 h-3.5 text-[#B6FF59] flex-shrink-0" />
                   <span>Bahawalpur, Pakistan</span>
@@ -1256,7 +1245,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
               {/* Direct Email Display */}
               <div className="pt-0.5">
-                <a 
+                <a
                   href={`mailto:${BRAND.email}`}
                   className="text-xs font-mono text-[#B6FF59] hover:underline inline-flex items-center gap-1.5"
                 >
@@ -1264,30 +1253,30 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
                   <span>{BRAND.email}</span>
                 </a>
               </div>
-              
+
               <div className="flex flex-wrap gap-2 pt-1 font-mono text-xs">
-                <a 
-                  href={BRAND.linkedin} 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href={BRAND.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
                   className="px-3 py-1.5 rounded bg-[#211720] border border-[#3A2934] text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-[#B6FF59] transition-colors inline-flex items-center gap-1.5"
                   title="LinkedIn Profile"
                 >
                   <Linkedin className="w-3.5 h-3.5 text-[#D9A7B8]" />
                   <span>LinkedIn</span>
                 </a>
-                <a 
-                  href={BRAND.github} 
-                  target="_blank" 
-                  rel="noreferrer" 
+                <a
+                  href={BRAND.github}
+                  target="_blank"
+                  rel="noreferrer"
                   className="px-3 py-1.5 rounded bg-[#211720] border border-[#3A2934] text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-[#B6FF59] transition-colors inline-flex items-center gap-1.5"
                   title="GitHub Profile"
                 >
                   <Github className="w-3.5 h-3.5 text-[#D9A7B8]" />
                   <span>GitHub</span>
                 </a>
-                <a 
-                  href={`mailto:${BRAND.email}`} 
+                <a
+                  href={`mailto:${BRAND.email}`}
                   className="px-3 py-1.5 rounded bg-[#211720] border border-[#3A2934] text-[#F5EFF2] hover:border-[#D9A7B8] hover:text-[#B6FF59] transition-colors inline-flex items-center gap-1.5"
                   title="Send Direct Email"
                 >
@@ -1303,11 +1292,11 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             <div>
               © {new Date().getFullYear()} <span className="text-[#F5EFF2] font-semibold">Amna Jameel</span>. All rights reserved.
             </div>
-            
+
             <div className="flex items-center gap-6">
               <span className="text-[#A99BA3]/60">Built with React &amp; Tailwind CSS</span>
-              <a 
-                href="#" 
+              <a
+                href="#"
                 className="inline-flex items-center gap-1 text-[#D9A7B8] hover:text-[#B6FF59] transition-colors"
                 title="Scroll to top"
               >
@@ -1321,11 +1310,11 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
       {/* ---------------- INTERACTIVE PROJECT DETAILS MODAL ---------------- */}
       {selectedProject && (
-        <div 
+        <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in"
           onClick={() => setSelectedProject(null)}
         >
-          <div 
+          <div
             className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#1A1219] border border-[#A85D78]/60 rounded-2xl p-6 sm:p-8 shadow-2xl text-[#F5EFF2]"
             onClick={(e) => e.stopPropagation()}
           >

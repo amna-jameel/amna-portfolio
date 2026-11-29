@@ -58,15 +58,15 @@ export const PROJECTS_DATA = [
   },
   {
     num: "02",
-    id: "laviva",
-    title: "Laviva – The Art of Dining",
-    tagline: "Luxury Café & Fine Dining Web Experience",
-    badge: "Featured Luxury Web",
+    id: "khana",
+    title: "Khana – The Art of Dining",
+    tagline: "Luxury Café & Bakery Web Experience",
+    badge: "Featured Client Project",
     badgeColor: "bg-[#B6FF59]/15 text-[#B6FF59] border-[#B6FF59]/40",
-    description: "An editorial, high-end café and fine-dining digital experience showcasing signature 3-tier Hi-Tea platters, artisan bakery delights, interactive culinary menus, and online table reservations.",
-    image: "/projects/laviva.jpg",
+    description: "A refined café and bakery experience featuring signature Hi-Tea, prime steaks, artisan pastries, an interactive menu, gallery, and table reservations.",
+    image: "/projects/khana-hero.png",
     technologies: ["React", "Vite", "Tailwind CSS", "GSAP", "Framer Motion", "Lenis Smooth Scroll"],
-    liveUrl: "https://laviva-ten.vercel.app/",
+    liveUrl: "https://khana-demo.vercel.app/",
     githubUrl: null
   },
   {

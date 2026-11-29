@@ -15,6 +15,10 @@ export default function App() {
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return 'portfolio';
     }
+    // Keep direct portfolio links useful while showing the intro on normal visits.
+    if (typeof window !== 'undefined' && window.location.search.includes('portfolio')) {
+      return 'portfolio';
+    }
     return 'workspace';
   });
 
@@ -61,7 +65,8 @@ export default function App() {
           <div className="absolute top-6 right-6 z-50 pointer-events-auto">
             <button
               onClick={handleSkipIntro}
-              className="group inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#211720]/90 border border-[#3A2934] hover:border-[#B6FF59] text-[#F5EFF2] hover:text-[#B6FF59] text-xs font-mono tracking-wider transition-all shadow-md transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              className="group touch-target-friendly inline-flex items-center gap-1.5 px-4 py-1.5 rounded bg-[#211720]/90 border border-[#3A2934] hover:border-[#B6FF59] text-[#F5EFF2] hover:text-[#B6FF59] text-xs font-mono tracking-wider transition-all shadow-md transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              aria-label="Skip intro and enter portfolio"
             >
               <span>Skip Intro</span>
               <FastForward className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
