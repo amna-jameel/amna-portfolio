@@ -1287,22 +1287,10 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
             </div>
           </div>
 
-          {/* Bottom Bar: Copyright & Back to Top */}
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono">
+          {/* Bottom Bar: Copyright */}
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#A99BA3]">
             <div>
               © {new Date().getFullYear()} <span className="text-[#F5EFF2] font-semibold">Amna Jameel</span>. All rights reserved.
-            </div>
-
-            <div className="flex items-center gap-6">
-              <span className="text-[#A99BA3]/60">Built with React &amp; Tailwind CSS</span>
-              <a
-                href="#"
-                className="inline-flex items-center gap-1 text-[#D9A7B8] hover:text-[#B6FF59] transition-colors"
-                title="Scroll to top"
-              >
-                <span>Back to top</span>
-                <ArrowUp className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
         </div>
