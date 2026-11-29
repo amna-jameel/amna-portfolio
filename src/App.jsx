@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Workspace3D from './components/Workspace3D';
 import PortfolioWebsite from './components/PortfolioWebsite';
+import ProjectsPage from './components/ProjectsPage';
 import { FastForward } from 'lucide-react';
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
     return 'workspace';
   });
 
+  const [currentView, setCurrentView] = useState('home'); // 'home' | 'projects'
   const [hasWebGL, setHasWebGL] = useState(true);
 
   // Check WebGL support
@@ -75,10 +77,17 @@ export default function App() {
         </div>
       )}
 
-      {/* 2. FULL SCROLLABLE PORTFOLIO WEBSITE */}
+      {/* 2. FULL SCROLLABLE PORTFOLIO WEBSITE OR ALL PROJECTS PAGE */}
       {stage === 'portfolio' && (
         <div className="w-full relative z-30 transition-opacity duration-500 opacity-100">
-          <PortfolioWebsite onReenter3D={hasWebGL ? handleReenter3D : null} />
+          {currentView === 'home' ? (
+            <PortfolioWebsite
+              onReenter3D={hasWebGL ? handleReenter3D : null}
+              onNavigateToProjects={() => setCurrentView('projects')}
+            />
+          ) : (
+            <ProjectsPage onBackToHome={() => setCurrentView('home')} />
+          )}
         </div>
       )}
     </div>

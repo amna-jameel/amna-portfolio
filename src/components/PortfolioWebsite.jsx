@@ -112,7 +112,7 @@ function ProjectVisualPreview({ project }) {
   return content;
 }
 
-export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
+export default function PortfolioWebsite({ isEmbeddedInMonitor = false, onNavigateToProjects }) {
   const [contactState, setContactState] = useState({ name: '', email: '', subject: '', message: '' });
   const [formErrors, setFormErrors] = useState({});
   const [formStatus, setFormStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
@@ -756,7 +756,7 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
 
         {/* Project Cards Container: Stacked sticky on top of each other with generous scroll runway so each card comes in FULL */}
         <div className="flex flex-col gap-y-24 sm:gap-y-36 md:gap-y-48 lg:gap-y-64">
-          {PROJECTS_DATA.map((project, idx) => {
+          {PROJECTS_DATA.slice(0, 3).map((project, idx) => {
             const isAlternate = idx % 2 === 1;
 
             return (
@@ -857,6 +857,20 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false }) {
               </div>
             );
           })}
+        </div>
+
+        {/* View All Projects Button */}
+        <div className="mt-16 sm:mt-24 text-center">
+          <button
+            onClick={onNavigateToProjects}
+            className="inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-[#A85D78] to-[#8D4660] text-white text-sm sm:text-base font-heading font-bold shadow-xl shadow-[#A85D78]/25 hover:shadow-[#A85D78]/40 hover:-translate-y-1 active:translate-y-0 transition-all cursor-pointer group border border-[#D9A7B8]/30"
+          >
+            <span>View All Projects ({PROJECTS_DATA.length})</span>
+            <ArrowUpRight className="w-4 h-4 text-[#B6FF59] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
+          <p className="text-xs font-mono text-[#A99BA3] mt-3">
+            Explore the complete archive of full-stack apps, platforms &amp; prototypes
+          </p>
         </div>
       </section>
 
