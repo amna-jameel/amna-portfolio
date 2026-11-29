@@ -18,13 +18,34 @@ export default function ProjectsPage({ onBackToHome }) {
   }, []);
 
   // Filter categories
-  const categories = ['All', 'Full-Stack', 'Frontend', 'MERN'];
+  const categories = ['All', 'AI Applications', 'Full-Stack', 'Frontend', 'MERN'];
 
   const filteredProjects = PROJECTS_DATA.filter((project) => {
     if (filter === 'All') return true;
-    if (filter === 'Full-Stack') return project.badge.toLowerCase().includes('full-stack') || project.technologies.some(t => t.includes('Node') || t.includes('Express') || t.includes('Mongo'));
-    if (filter === 'Frontend') return project.technologies.some(t => t.includes('React') || t.includes('Tailwind') || t.includes('GSAP') || t.includes('HTML'));
-    if (filter === 'MERN') return project.technologies.some(t => t.includes('Mongo') || t.includes('Express') || t.includes('Node'));
+    if (filter === 'AI Applications') {
+      return (
+        project.badge.toLowerCase().includes('ai') || 
+        project.title.toLowerCase().includes('resumeiq') ||
+        project.title.toLowerCase().includes('threatlens') ||
+        project.technologies.some(t => 
+          t.toLowerCase().includes('api') || 
+          t.toLowerCase().includes('gemini') || 
+          t.toLowerCase().includes('groq') || 
+          t.toLowerCase().includes('threat') || 
+          t.toLowerCase().includes('python') ||
+          t.toLowerCase().includes('ai')
+        )
+      );
+    }
+    if (filter === 'Full-Stack') {
+      return project.badge.toLowerCase().includes('full-stack') || project.technologies.some(t => t.includes('Node') || t.includes('Express') || t.includes('Mongo'));
+    }
+    if (filter === 'Frontend') {
+      return project.technologies.some(t => t.includes('React') || t.includes('Tailwind') || t.includes('GSAP') || t.includes('HTML'));
+    }
+    if (filter === 'MERN') {
+      return project.technologies.some(t => t.includes('Mongo') || t.includes('Express') || t.includes('Node'));
+    }
     return true;
   });
 
