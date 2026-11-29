@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- fontawesome tag -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Amna Jameel-portfolio</title>
+  <link rel="shortcut icon" href="images/dp-removebg-preview (1).png" type="image/x-icon" />
+  <!-- animation  -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<!-- body tag  -->
+
+<body class="bg-[#080808] relative">
+  <!-- ========================================================= -->
+  <!-- ======================= Nav Bar =================== -->
+  <!-- ========================================================= -->
+  <nav
+    class="m-1 md:m-2 h-15 md:h-18 rounded-4xl bg-[rgba(2,2,2,0.7)] backdrop-blur-sm bg-opacity-1 border border-gray-800 shadow-xl shadow-gray-900 flex flex-row justify-between items-center px-5 md:px-10 sticky top-2 z-50">
+    <!-- Logo -->
+    <a href="" class="text-white text-2xl md:text-3xl font-bold">
+      Amna
+      <span class="text-[#FF0080]">J.</span>
+    </a>
+
+    <!-- Desktop Links  -->
+    <div class="hidden md:flex flex-row justify-center items-center gap-10">
+      <a href="index.html"
+        class="text-[#94A3B8] font-normal text-lg hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300">Home</a>
+      <a href="#Aboutme"
+        class="text-[#94A3B8] font-normal text-lg hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300">About</a>
+      <a href="#myprojects"
+        class="text-[#94A3B8] font-normal text-lg hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300">Projects</a>
+      <a href="#contactMe"
+        class="text-[#94A3B8] font-normal text-lg hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300">Contact</a>
+    </div>
+
+    <!-- Right Side -->
+    <div class="flex items-center gap-4">
+      <!-- Connect Button (Desktop Only Now) -->
+      <a href="https://www.linkedin.com/in/amna-jameel-85210228b" target="_blank"
+        class="hidden md:inline-block text-white bg-[#FF0080] md:p-2 md:px-5 rounded-xl font-medium hover:bg-transparent hover:text-[#FF0080] border border-[#FF0080] transition duration-300">Connect</a>
+
+      <!-- Hamburger (Mobile Only) -->
+      <button id="menu-btn" class="md:hidden text-white text-2xl">☰</button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+      class="hidden absolute top-20 left-0 w-full bg-black flex flex-col items-center gap-6 py-6 md:hidden">
+      <a href="index.html" class="text-[#94A3B8] hover:text-[#FF0080]">Home</a>
+      <a href="#Aboutme" class="text-[#94A3B8] hover:text-[#FF0080]">About</a>
+      <a href="#myprojects" class="text-[#94A3B8] hover:text-[#FF0080]">Projects</a>
+      <a href="#contactMe" class="text-[#94A3B8] hover:text-[#FF0080]">Contact</a>
+
+      <!-- Connect Button Inside Mobile Menu -->
+      <a href="https://www.linkedin.com/in/amna-jameel-85210228b" target="_blank"
+        class="mt-4 bg-[#FF0080] text-white px-6 py-2 rounded-xl font-medium">Connect</a>
+    </div>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- ======================= HERO SECTION =================== -->
+  <!-- ========================================================= -->
+
+  <section class="hero-section">
+    <p
+      class="text-sm z-50 m-2 mx-auto border border-[#FF0080] rounded-full md:block hidden md:w-60 text-center font-medium text-[#E2E8F5] uppercase hover:text-[#FF0080] hover:cursor-pointer relative">
+      Available for Web Projects</p>
+
+
+    <!-- hero imag -->
+    <!-- img near contact  -->
+    <img class="hidden md:block md:z-2 md:absolute md:h-[20rem] md:left-9 md:bottom-90"
+      src="images/dp-removebg-preview (1).png" alt="" />
+    <!-- img in hero section  -->
+    <img class="hidden md:block md:z-0 md:absolute md:h-[20rem] md:right-18 md:h-100 md:top-45"
+      src="images/dp-removebg-preview (1).png" alt="" />
+    <p
+      class="font-extrabold text-white md:mt-18 md:w-200 md:ms-50 text-4xl sm:text-5xl md:text-8xl mx-auto md:mx-auto text-center mt-8 sm:mt-12 w-58 sm:w-4/5">
+      Building
+      <span class="bg-gradient-to-r from-white to-[#FF0080] bg-clip-text text-transparent">Modern</span>
+      Web Interfaces
+    </p>
+
+    <!-- hero para  -->
+    <p
+      class="text-gray-400 text-base sm:text-xl md:text-2xl text-center font-semilight mx-auto w-72 sm:w-4/5 md:w-190 mt-5 sm:mt-8 md:mt-12">
+      I’m
+      <span class="bg-gradient-to-r from-white to-[#FF0080] bg-clip-text text-transparent font-extrabold">Amna
+        Jameel</span>
+      , a Web Developer focused on building modern, responsive and
+      <span class="text-white font-semibold capitalize">high-performance websites</span>
+      that help businesses build trust, engage visitors and
+      <span class="text-[#FF0080]">grow online.</span>
+    </p>
+    <!-- hero buttons -->
+    <div class="flex flex-row sm:flex-row justify-center items-center gap-3 sm:gap-5 mt-5 sm:mt-7">
+      <a href="#myprojects"
+        class="bg-white text-black md:text-lg text-sm font-bold px-4 py-2 md:px-6 md:py-3 sm:p-3 sm:w-auto text-center rounded-xl hover:bg-[#FF0080] hover:text-white transition-all duration-300 ease-in active:bg-white">View
+        my Work</a>
+
+      <a href="#contactMe"
+        class="text-[#FF0080] text-sm md:text-lg font-bold px-4 py-2 md:px-6 md:py-3 sm:p-3 sm:px-6 sm:w-auto text-center rounded-xl border border-[#FF0080] hover:bg-[#FF0080] hover:text-white transition-all duration-300 ease-in active:bg-white">Contact
+        Me</a>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ======================= ABOUT SECTION =================== -->
+  <!-- ========================================================= -->
+
+  <section class="about-section mb-10 md:mb-20" id="Aboutme">
+    <!-- about heading -->
+    <h1 class="text-4xl text-white font-medium mt-20 mx-9 italic md:text-7xl md:mt-30 md:mx-15">
+      About
+      <span class="text-[#FF0080]">Me</span>
+    </h1>
+    <!-- about main div  -->
+    <div class="about-me flex flex-col items-center text-gray-400 md:flex-row md:justify-center">
+      <!-- about card 1 -->
+      <div class="about-card">
+        <p class="text-gray-400 text-base ms-10 mx-4 md:ms-0 mt-8 font-semilight md:text-lg">
+          Hi, I’m
+          <span class="text-[#FF0080]">Amna Jameel</span>
+          , a Web Developer helping businesses
+          <br />
+          build modern, responsive, and professional websites
+          <br />
+          that attract visitors, build trust, and drive conversions.
+          <br />
+          I focus on clean design, smooth user experiences, and
+          <br />
+          high-performance websites tailored to each client’s goals.
+        </p>
+        <!-- about card 1 2 boxex -->
+        <div class="cards mt-10 flex flex-col justify-start items-center gap-5 md:gap-10 md:flex-row">
+          <p
+            class="border border-gray-800 rounded-xl w-55 h-20 font-light p-2 md:p-3 text-lg hover:shadow-sm shadow-[#FF0080]">
+            <span class="text-[#FF0080] font-bold text-3xl">5+</span>
+            <br />
+            Projects Built
+          </p>
+
+          <p
+            class="border border-gray-800 rounded-xl w-55 h-20 font-light p-2 md:p-3 text-lg hover:shadow-sm shadow-[#FF0080]">
+            <span class="text-[#FF0080] font-bold text-3xl">100%</span>
+            <br />
+            Responsive Design
+          </p>
+        </div>
+      </div>
+      <!-- about card 2 -->
+      <div class="about-card">
+        <div
+          class="education border border-gray-800 text-white m-7 p-5 rounded-3xl md:mx-15 bg-gray-950 hover:shadow-sm shadow-[#FF0080]">
+          <h1 class="font-bold text-2xl mb-5">Education</h1>
+          <p class="font-bold text-lg">BS Computer Science</p>
+          <p class="font-semilight text-normal text-gray-400">Govt. Sadiq Women University, Bahawalpur</p>
+          <p class="font-normal text-sm text-[#FF0080]">2023 – Present</p>
+          <hr class="border border-gray-900 my-5" />
+          <p class="font-bold text-xl mb-5">Certifications</p>
+          <ul class="font-semilight text-normal text-gray-400">
+            <li>
+              Meta Front-End Developer —
+              <span class="text-white">Coursera</span>
+            </li>
+            <li>
+              Web Design & Development —
+              <span class="text-white">Roohi eSkills Learning Hub</span>
+            </li>
+            <li>
+              Canva Fellowship Program —
+              <span class="text-white">Fluxxion</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ======================= SKILLS SECTION =================== -->
+  <!-- ========================================================= -->
+  <section class="skills">
+    <!-- skills head -->
+    <h1 class="text-4xl text-white font-medium mt-20 mx-9 italic md:text-6xl md:mt-30 md:mx-15">
+      My
+      <span class="text-[#FF0080]">Tech Stack</span>
+    </h1>
+
+    <!-- row 1 -->
+    <div
+      class="skills-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-white mt-8 mx-10 md:mt-10 md:mx-20">
+
+      <!-- HTML -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-html5 text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">HTML5</p>
+        <p class="text-sm text-gray-500">Clean and semantic web structure.</p>
+      </div>
+
+      <!-- CSS -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-css3-alt text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">CSS3</p>
+        <p class="text-sm text-gray-500">Modern and responsive designs.</p>
+      </div>
+
+      <!-- Tailwind -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-solid fa-wind text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">Tailwind CSS</p>
+        <p class="text-sm text-gray-500">Fast and flexible UI styling.</p>
+      </div>
+
+      <!-- Bootstrap -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-bootstrap text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">Bootstrap</p>
+        <p class="text-sm text-gray-500">Responsive layouts made simple.</p>
+      </div>
+
+    </div>
+
+    <!-- row 2 -->
+    <div class="skills-cards grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-white mt-5 mx-10 md:mx-20">
+
+      <!-- JavaScript -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-js text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">JavaScript</p>
+        <p class="text-sm text-gray-500">Interactive and dynamic experiences.</p>
+      </div>
+
+      <!-- React -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-react text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">React.js</p>
+        <p class="text-sm text-gray-500">Scalable and interactive interfaces.</p>
+      </div>
+
+
+
+      <!-- Node -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-node-js text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">Node.js</p>
+        <p class="text-sm text-gray-500">Powerful server-side applications.</p>
+      </div>
+      <!-- Express -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-solid fa-server text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">Express.js</p>
+        <p class="text-sm text-gray-500">Building reliable REST APIs.</p>
+      </div>
+    </div>
+
+    <!-- row 3 -->
+    <div
+      class="skills-cards grid justify-center grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-white mt-5 mx-10 md:mx-20">
+
+
+
+      <!-- MongoDB -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-solid fa-database text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">MongoDB</p>
+        <p class="text-sm text-gray-500">Flexible and scalable data storage.</p>
+      </div>
+
+      <!-- Git -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-brands fa-git-alt text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">Git & GitHub</p>
+        <p class="text-sm text-gray-500">Version control and collaboration.</p>
+      </div>
+
+      <!-- REST API -->
+      <div
+        class="card h-40 border border-gray-800 flex flex-col justify-center p-5 rounded-2xl bg-gray-950 cursor-pointer hover:shadow-sm shadow-[#FF0080]">
+        <i class="fa-solid fa-code text-3xl text-[#FF0080]"></i>
+        <p class="text-lg font-bold my-2">REST APIs</p>
+        <p class="text-sm text-gray-500">Connecting apps with backend services.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- ======================= PROJECTS SECTION =================== -->
+  <!-- ========================================================= -->
+
+  <section class="projects" id="myprojects">
+    <h1 class="md:text-6xl text-4xl text-white font-medium mt-20 mx-9 md:mt-30 md:mx-15 italic">
+      My
+      <span class="text-[#FF0080]">Projects</span>
+    </h1>
+
+    <!-- PROJECTS GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 m-6 md:m-10">
+
+      <!-- PROJECT 1 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover"
+          src="images/Project--edgecut.png" alt="Edgecut Furniture Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">Edgecut Furniture</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Modern furniture store website with responsive UI.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / CSS
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://amna-jameel.github.io/edgecut-furniture-website/">
+          Visit
+        </a>
+      </div>
+
+
+      <!-- PROJECT 2 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover"
+          src="images/Project2-burger.png" alt="FastFeast Restaurant Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">FastFeast</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Modern restaurant landing page with responsive UI.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / CSS
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://amna-jameel.github.io/FastFeast-Website/">
+          Visit
+        </a>
+      </div>
+
+
+      <!-- PROJECT 3 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover" src="images/travelly.png"
+          alt="Travelly Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">Travelly</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Interactive travel website with responsive design.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / CSS / JavaScript
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://amna-jameel.github.io/Travelly-website/">
+          Visit
+        </a>
+      </div>
+
+      <!-- PROJECT 7 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover" src="images/spotify.png"
+          alt="Spotify React Clone" />
+
+        <p class="font-bold text-lg md:text-xl italic">Spotify Clone</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Interactive music streaming interface built with React.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          React / Tailwind CSS
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://spotify-clone-react-beta.vercel.app/">
+          Visit
+        </a>
+      </div>
+
+
+      <!-- PROJECT 8 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover" src="images/bazaaar.png"
+          alt="Bazaaar Ecommerce Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">Bazaaar</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Modern e-commerce dashboard built with React.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          React / Tailwind CSS
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://bazaar-ecommerce-react.vercel.app/">
+          Visit
+        </a>
+      </div>
+
+
+      <!-- PROJECT 9 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover" src="images/elevix.png"
+          alt="Elevix Business Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">Elevix</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Conversion-focused business website for online growth.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / tailwindcss
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://amna-jameel.github.io/elevix-website/">
+          Visit
+        </a>
+      </div>
+
+      <!-- PROJECT 6 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover"
+          src="images/Boostuplive.png" alt="Boostuplive Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">
+          Boostuplive
+        </p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Modern business website with responsive UI for web, software, ERP and automation solutions.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / CSS / JavaScript / Responsive Design
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://www.boostuplive.com/">
+
+          Visit
+
+        </a>
+
+      </div>
+
+      <!-- PROJECT 7 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover" src="images/urbanest.png"
+          alt="Real Estate Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">
+          Real Estate Website
+        </p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Modern real estate website featuring property listings, pricing plans,
+          client testimonials, and a responsive user-friendly interface.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / Tailwind CSS / Responsive Design
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://real-estate-xi-self.vercel.app/">
+
+          Visit
+
+        </a>
+
+      </div>
+
+
+
+      <!-- PROJECT 4 -->
+      <div
+        class="border border-gray-800 rounded-3xl text-white bg-gray-950 p-6 hover:shadow-sm shadow-[#FF0080] hover:-translate-y-2 transition duration-300">
+
+        <img class="w-full h-40 md:h-52 mb-6 rounded-2xl border border-gray-800 object-cover" src="images/Cakestry.png"
+          alt="Cakestry Bakery Website" />
+
+        <p class="font-bold text-lg md:text-xl italic">Cakestry Bakery</p>
+
+        <p class="font-normal text-sm text-gray-400 py-3">
+          Modern bakery website with clean responsive design.
+        </p>
+
+        <p class="font-light text-gray-400 mb-4">
+          HTML / CSS
+        </p>
+
+        <a class="inline-block px-6 py-2 rounded-xl bg-[#FF0080] text-sm font-medium hover:bg-gray-950 hover:border border-[#FF0080]"
+          target="_blank" href="https://amna-jameel.github.io/Cakestry---Bakery-Landing-Page/">
+          Visit
+        </a>
+      </div>
+
+
+
+
+
+
+
+
+    </div>
+    <!-- ========================================================= -->
+    <!-- ======================= TESTIMONIAL SECTION =================== -->
+    <!-- ========================================================= -->
+    <section class="testimonial">
+      <!-- testimonial heading -->
+      <h1 class="text-4xl sm:text-5xl md:text-6xl text-white font-medium mt-10 sm:mt-20 md:mx-15 mx-5 sm:mx-10 italic">
+        Success
+        <span class="text-[#FF0080]">Stories</span>
+      </h1>
+
+      <!-- testimonial all cards main div -->
+      <div class="flex flex-col md:flex-row justify-center items-center mt-10 md:mt-20">
+        <!-- testimonial single card main div -->
+        <div
+          class="relative text-white flex flex-col justify-center items-center gap-5 m-4 sm:m-6 md:m-8 border border-gray-700 rounded-2xl p-5 shadow-lg shadow-gray-900 w-68 mb-20 mt-10 sm:w-72 md:w-96 h-auto md:h-80">
+          <!-- testimonial card -->
+          <div
+            class="text-card flex justify-center items-center absolute -top-12 border border-4 border-[#FF0080] rounded-full overflow-hidden">
+            <img class="test-img h-24 sm:h-28 md:h-30 rounded-full hover:scale-110 transition-transform duration-300"
+              src="images/client1.jpeg" alt="Client" />
+          </div>
+          <div class="test-card mt-16 sm:mt-20 md:mt-5">
+            <i class="fa-solid fa-quote-left test-icon"></i>
+            <p class="font-medium text-xl sm:text-2xl md:text-2xl italic text-[#FF0080]">Abdul Rehman</p>
+            <p class="italic text-sm sm:text-base md:text-base">Really happy with Amna’s work. She understood our
+              requirements well and delivered a clean, responsive website. Very cooperative and easy to work with.
+              Highly recommended!</p>
+            <p class="italic font-light text-xs sm:text-sm md:text-sm pt-2 text-end text-[#FF0080]">-Solution partner of
+              Boostuplive</p>
+          </div>
+        </div>
+
+        <!-- testimonial main div 2 -->
+        <div
+          class="relative text-white flex flex-col justify-center items-center gap-5 m-4 sm:m-6 md:m-8 border border-gray-700 rounded-2xl p-5 shadow-lg shadow-gray-900 w-68 mb-20 sm:w-72 md:w-96 h-auto md:h-80">
+          <!-- testimonial card -->
+          <div
+            class="text-card flex justify-center items-center absolute -top-12 border border-4 border-[#FF0080] rounded-full overflow-hidden">
+            <img class="test-img h-24 sm:h-28 md:h-30 rounded-full hover:scale-110 transition-transform duration-300"
+              src="images/client2.jpg" alt="Client" />
+          </div>
+          <div class="test-card mt-16 sm:mt-20 md:mt-5">
+            <i class="fa-solid fa-quote-left test-icon"></i>
+            <p class="font-medium text-xl sm:text-2xl md:text-2xl italic text-[#FF0080]">Daniyal Ali</p>
+            <p class="italic text-sm sm:text-base md:text-base">Great work by Amna! She understood everything quickly
+              and delivered exactly what we needed. Really satisfied with the website.
+            <p class="italic font-light text-xs sm:text-sm md:text-sm pt-2 text-end text-[#FF0080]">-Marketing Director,
+              NovaTech Solutions</p>
+          </div>
+        </div>
+
+        <!-- testimonial main div 3 -->
+        <div
+          class="relative text-white flex flex-col justify-center items-center gap-5 m-4 sm:m-6 md:m-8 border border-gray-700 rounded-2xl p-5 shadow-lg shadow-gray-900 w-68 mb-20 sm:w-72 md:w-96 h-auto md:h-80">
+          <!-- testimonial card -->
+          <div
+            class="text-card flex justify-center items-center absolute -top-12 border border-4 border-[#FF0080] rounded-full overflow-hidden">
+            <img class="test-img h-24 sm:h-28 md:h-30 rounded-full hover:scale-110 transition-transform duration-300"
+              src="images/client3.jpg" alt="Client" />
+          </div>
+          <div class="test-card mt-16 sm:mt-20 md:mt-5">
+            <i class="fa-solid fa-quote-left test-icon"></i>
+            <p class="font-medium text-lg sm:text-xl md:text-xl italic text-[#FF0080]">Aisha Rahman</p>
+            <p class="italic text-sm sm:text-base md:text-base">Amna did a really good job with our website. She was
+              responsive, cooperative, and completed the work professionally. Really appreciate her effort!
+            </p>
+            <p class="italic font-light text-xs sm:text-sm md:text-sm pt-2 text-end text-[#FF0080]">-CEO, GreenLeaf
+              Organics</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ======================= CONTACT SECTION =================== -->
+    <!-- ========================================================= -->
+
+    <section class="contact text-white px-4 my-20" id="contactMe">
+      <div
+        class="border border-gray-800 bg-gradient-to-b from-gray-800 to-black mx-auto m-4 h-auto w-full md:mx-auto md:h-60 md:w-200 flex flex-col justify-center items-center rounded-4xl gap-3 md:gap-5 p-4 md:p-0">
+        <h1 class="text-2xl md:text-4xl font-bold text-center">
+          Let's work
+          <span class="text-[#FF0080]">together</span>
+        </h1>
+
+        <p class="text-sm md:text-medium text-gray-500 text-center">Currently looking for new opportunities. My inbox is
+          always open!</p>
+
+        <a class="bg-[#FF0080] py-2 px-5 md:py-1 md:px-3 rounded-xl text-base md:text-lg font-bold border border-[#FF0080] hover:bg-gray-950 hover:text-[#FF0080] transition-all duration-300"
+          href="https://forms.gle/eyEU1Sk4X94y6Euo8" target="_blank">Say Hello!</a>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ======================= FOOTER =================== -->
+    <!-- ========================================================= -->
+
+    <section class="footer bg-gray-950 rounded-2xl border-t border-gray-900 my-10">
+      <!-- main div  -->
+      <div
+        class="flex flex-col md:flex-row justify-evenly items-center pt-10 md:pt-15 text-gray-400 gap-10 md:gap-0 px-5 sm:px-10 md:px-20">
+        <!-- about me footer -->
+        <div class="md:w-1/3 w-full text-center md:text-left mb-5">
+          <p class="font-bold text-[#FF0080] text-2xl">Amna Jameel</p>
+
+          <p class="font-light text-[#94A3B8] text-normal">
+            Web Developer | BSCS ’27
+          </p>
+
+          <p class="text-[#94A3B8] text-normal">
+            Building modern, responsive websites that help businesses grow online.
+          </p>
+        </div>
+
+        <!-- links  -->
+        <div class="flex flex-col justify-start items-center md:items-center gap-2 w-full md:w-auto">
+          <p class="text-[#FF0080] font-bold">Quick Links</p>
+          <a href="index.html"
+            class="text-[#94A3B8] font-normal hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300 ease-in">Home</a>
+          <a href="#Aboutme"
+            class="text-[#94A3B8] font-normal hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300 ease-in">About</a>
+          <a href="#myprojects"
+            class="text-[#94A3B8] font-normal hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300 ease-in">Projects</a>
+          <a href="#contactMe"
+            class="text-[#94A3B8] font-normal hover:text-[#FF0080] hover:underline underline-offset-5 transition duration-300 ease-in">Contact</a>
+        </div>
+
+        <!-- contact div main -->
+        <div class="flex flex-col justify-center items-center gap-5 w-full md:w-auto text-center md:text-left">
+          <!-- contact info -->
+          <div class="flex flex-col gap-1 justify-center items-center md:items-start">
+            <p class="text-[#FF0080] font-bold">Contact Info</p>
+            <p class="text-[#94A3B8]">
+              <i class="fa-solid fa-envelope text-[#FF0080] text-lg hover:text-white transition duration-300"></i>
+              <span class="text-white font-bold">Email:</span>
+              i.amnajameel@gmail.com
+            </p>
+            <p class="text-[#94A3B8]">
+              <i class="fa-solid fa-location-dot text-[#FF0080] hover:text-white transition duration-300"></i>
+              <span class="text-white font-bold">Location:</span>
+              Bahawalpur, Pakistan
+            </p>
+            <!-- social links -->
+            <div class="mt-2 flex justify-center md:justify-start">
+              <a href="https://github.com/amna-jameel" target="_blank">
+                <i
+                  class="fa-brands fa-github text-white hover:text-[#FF0080] transition duration-300 text-2xl mx-2"></i>
+              </a>
+              <a href="http://www.linkedin.com/in/amna-jameel-85210228b" target="_blank">
+                <i
+                  class="fa-brands fa-linkedin text-white hover:text-[#FF0080] transition duration-300 text-2xl mx-2"></i>
+              </a>
+              <a href="https://www.instagram.com/code.with.amna/?hl=en" target="_blank">
+                <i
+                  class="fa-brands fa-instagram text-white hover:text-[#FF0080] transition duration-300 text-2xl mx-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- copyright section -->
+      <div class="h-auto md:h-12 m-5 sm:m-10 md:m-10 bg-gray-950 px-5 sm:px-10 md:px-20">
+        <hr class="text-gray-400 my-2" />
+        <div class="text-gray-400 text-sm text-center py-5">
+          <p>&copy; 2026 Amna Jameel. All rights reserved. Built with care using HTML and Tailwind CSS</p>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+    <script src="script.js"></script>
+    <!-- JS -->
+    <script>
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    </script>
+</body>
+
+</html>
