@@ -68,9 +68,7 @@ function ProjectVisualPreview({ project }) {
           <img
             src={project.image}
             alt={project.title}
-            className={`w-full h-full object-cover ${
-              project.id === 'vespera' ? 'object-center' : 'object-top'
-            } rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block`}
+            className="w-full h-full object-cover object-top rounded-lg border border-[#3A2934]/60 transition-transform duration-500 group-hover:scale-[1.02] block"
           />
         ) : (
           <div className="py-12 text-center">
