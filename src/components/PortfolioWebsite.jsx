@@ -868,9 +868,6 @@ export default function PortfolioWebsite({ isEmbeddedInMonitor = false, onNaviga
             <span>View All Projects ({PROJECTS_DATA.length})</span>
             <ArrowUpRight className="w-4 h-4 text-[#B6FF59] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
-          <p className="text-xs font-mono text-[#A99BA3] mt-3">
-            Explore the complete archive of full-stack apps, platforms &amp; prototypes
-          </p>
         </div>
       </section>
 

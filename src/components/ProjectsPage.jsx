@@ -64,13 +64,9 @@ export default function ProjectsPage({ onBackToHome }) {
       </header>
 
       {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-12 sm:py-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-10 sm:py-16">
         {/* Page Title */}
-        <div className="max-w-3xl mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#211720] border border-[#3A2934] text-xs font-mono text-[#B6FF59] mb-4">
-            <Layers className="w-3.5 h-3.5" />
-            <span>Archive &amp; Showcase</span>
-          </div>
+        <div className="max-w-3xl mb-8 sm:mb-12">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-heading font-black tracking-tight text-[#F5EFF2] mb-3">
             All Projects.
           </h1>
@@ -78,13 +74,13 @@ export default function ProjectsPage({ onBackToHome }) {
             A comprehensive catalog of applications, web platforms, prototypes, and open-source explorations crafted with modern engineering practices.
           </p>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2 mt-6">
+          {/* Filter Pills - Horizontal smooth scroll row on mobile */}
+          <div className="flex items-center gap-2 mt-6 overflow-x-auto pb-2 scrollbar-none flex-nowrap -mx-4 px-4 sm:mx-0 sm:px-0">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
+                className={`whitespace-nowrap flex-shrink-0 px-4 py-2 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
                   filter === cat
                     ? 'bg-[#B6FF59] text-[#130D12] font-bold shadow-md shadow-[#B6FF59]/20'
                     : 'bg-[#211720] text-[#A99BA3] border border-[#3A2934] hover:text-white hover:border-[#A85D78]'
